@@ -34,7 +34,7 @@ Klassieke scripts, geen build en geen afhankelijkheden. Lokaal bekijken: `python
 ## Open punten voor livegang
 
 1. **Formulieren staan in testmodus** (`DEMO = true` in `site/js/forms.js`): ze tonen een bevestiging, maar versturen niets. De ontvanger van aanvragen (mail, formulierservice of een eigen endpoint) wordt aangesloten in `deliver()`. Besluit: waar komen aanvragen binnen en wie volgt ze op.
-2. **Hosting en domein**: nog geen Vercel-project en geen domein gekoppeld.
+2. **Hosting en domein**: de site draait op Vercel (project `mybusinessmedia-website`, team And Repeat); elke push naar `main` wordt automatisch uitgerold. Er is nog geen eigen domein gekoppeld.
 3. **Cookies en meting** (analytics, toestemmingsbanner), privacyverklaring en voorwaarden.
 4. **noindex weghalen** (meta-tag in `index.html`, header in `vercel.json`, `robots.txt`) en een sitemap toevoegen.
 5. **Inhoud controleren** door MYbusinessmedia, vooral edities, tarieven, SAFETY Event en de beelden.
