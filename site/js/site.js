@@ -54,6 +54,11 @@
   var IMG = {
     cover: { va: 'covers/vea.webp', ab: 'covers/aeb.webp', con: 'covers/constructeur.webp', kr: 'covers/krm.webp', las: 'covers/las.webp', swz: 'covers/swz.webp' },
     screen: { va: 'vraagenaanbod', vabe: 'vraagenaanbod-be', eol: 'engineersonline', ab: 'aandrijvenenbesturen', kr: 'kunststofenrubber', swz: 'swzmaritime', safety: 'safetyevent', wl: 'wielevert' },
+    newsletter: {
+      safety: ['newsletters/safety-update.jpg', 'Safety Update', 'Is een reset van een veiligheidsfunctie zelf ook een veiligheidsfunctie?'],
+      vabe: ['newsletters/vraag-aanbod-be.jpg', 'Vraag&Aanbod België', 'Cybersecurity op de fabrieksvloer'],
+      eol: ['newsletters/engineersonline-update.jpg', 'Engineersonline Update', 'Drone tast naar een veilige landing']
+    },
     mobile: { va: 1, eol: 1, swz: 1, safety: 1 },
     news: [
       ["VAN", "Schaeffler en Wandelbots werken samen aan robotautomatisering", "van-01", "https://www.vraagenaanbod.nl/schaeffler-en-wandelbots-werken-samen-aan-robotautomatisering/"],
@@ -214,15 +219,8 @@
   function tcardVisual(b) {
     var cover = IMG.cover[b.id], screen = IMG.screen[b.id];
     var publication = cover ? imgTag(cover, 'Omslag van ' + b.name, 'tv-print') : '';
-    if (screen && !cover) {
-      var code = { eol: 'EON', vabe: 'VRN', safety: 'SFN' }[b.id];
-      var newsletter = code && titleByCode(code);
-      if (newsletter) {
-        publication = '<div class="tv-news">' + icon('mail') +
-          '<strong>' + esc(newsletter.name) + '</strong><span>' +
-          esc(b.id === 'safety' ? 'Maandelijks' : b.nbFreq) + '</span></div>';
-      }
-    }
+    var newsletter = IMG.newsletter[b.id];
+    if (!cover && newsletter) publication = imgTag(newsletter[0], 'Nieuwsbrief ' + newsletter[1], 'tv-news');
     if (!publication && !screen) return '';
     var visual = screen && publication
       ? '<div class="tv-pair">' + laptop(b.id, true) + publication + '</div>'
@@ -232,6 +230,8 @@
   // Beeld in het titelvenster: website op laptop en telefoon, plus extra foto's waar die er zijn.
   function dlgMedia(b) {
     var out = '';
+    var newsletter = IMG.newsletter[b.id];
+    if (newsletter) out += '<details class="cover-detail"><summary>Bekijk de nieuwsbrief van ' + esc(newsletter[1]) + '</summary>' + imgTag(newsletter[0], 'Fragment uit ' + newsletter[1] + ' met het artikel ‘' + newsletter[2] + '’') + '</details>';
     if (IMG.cover[b.id]) out += '<details class="cover-detail"><summary>Bekijk de volledige omslag</summary>' + imgTag(IMG.cover[b.id], 'Omslag van ' + b.name) + '</details>';
     if (b.id === 'eol') out += '<div><h4>Engineersonline Update</h4><p>Twee keer per week nieuws, productinnovaties en vacatures voor engineers. <a href="https://www.engineersonline.nl/nieuwsbrief/" target="_blank" rel="noopener">Bekijk de nieuwsbrieven</a></p><h4>Elektro-Data</h4><p>De sectie van Engineersonline over industriële elektronica, automatisering en elektrotechniek.</p><div class="dlg-actions"><a class="btn" href="https://www.engineersonline.nl/elektro-data/" target="_blank" rel="noopener">Bekijk Elektro-Data</a><button type="button" class="btn" data-newsletter="EDN">Elektro-Data nieuwsbrief ontvangen</button></div></div>';
     if (IMG.screen[b.id]) out += '<figure class="dlg-devices' + (IMG.mobile[b.id] ? '' : ' solo') + '">' + laptop(b.id) + phone(b.id) + '<figcaption>' + esc(siteOf(b)) + ' zoals bezoekers het nu zien' + (IMG.mobile[b.id] ? ', op desktop en mobiel' : '') + '</figcaption></figure>';
@@ -297,9 +297,6 @@
     function setW(code) { $$('[data-slot]').forEach(function (s) { s.classList.toggle('on', s.dataset.slot === code); }); }
     setW('LEADERBOARD');
     wf.addEventListener('click', function (e) { var b = e.target.closest('[data-wfmt]'); if (!b) return; $$('[data-wfmt]', wf).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); setW(b.dataset.wfmt); });
-    var story = $('#eolStory');
-    var latest = newsItems().find(function (n) { return n.t.code === 'EON' && n.date <= todayIso; });
-    if (story && latest) story.innerHTML = '<small>' + esc(dateNl(latest.date, true)) + '</small>' + esc(latest.text);
     var nf = $('#nbFormats');
     nf.innerHTML = NB_FMT.map(function (f, i) { return '<li><button type="button" aria-pressed="' + (i === 0) + '" data-nfmt="' + f[0] + '"><span>' + esc(f[1]) + '</span><span>' + pr(eon, f[0]) + '</span></button></li>'; }).join('') + '<li class="src-note" style="margin-top:6px">Tarieven Engineersonline Update</li>';
     function setN(code) { $$('[data-nb]').forEach(function (s) { s.classList.toggle('on', s.dataset.nb === code); }); }

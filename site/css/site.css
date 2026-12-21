@@ -629,10 +629,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .tv-pair { position: relative; width: min(100%, 326px); height: 194px; }
 .tv-pair .dev-laptop { position: absolute; width: 75%; left: 5%; top: 6px; }
 .tv-pair > .tv-print, .tv-news { position: absolute; right: 1%; bottom: 4px; width: min(40%, 122px); }
-.tv-news { min-width: min(118px, 52%); display: grid; gap: 8px; padding: 12px 9px; background: #fff; color: var(--navy); border-top: 5px solid var(--c); border-radius: 5px; box-shadow: var(--shadow); overflow-wrap: anywhere; }
-.tv-news svg { width: 25px; height: 25px; color: var(--c); }
-.tv-news strong { font: 700 13px/1.2 var(--font-sans); }
-.tv-news span { color: var(--muted); font-size: 12px; line-height: 1.25; }
+.tv-pair > .tv-news { border: 3px solid #162334; border-radius: 6px; background: white; }
 .cover-detail summary { cursor: pointer; color: var(--navy); font-weight: 600; }
 .cover-detail img { display: block; max-width: 100%; height: auto; margin: 14px auto 0; }
 .mchoices { display: grid; gap: 4px; }
@@ -659,10 +656,9 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .shot-annot .dev-laptop { padding: 0 6%; }
 .shot-annot figcaption { font: 500 11.5px/1.4 var(--font-mono); color: var(--muted); text-align: center; }
 .eol-preview { position: relative; overflow: hidden; width: min(100%, 440px); margin: auto; padding: 16px; background: #fff; color: #18375f; border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 12px; }
-.eol-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #5c9e2e; padding-bottom: 12px; }
-.eol-head img { width: 62%; max-width: 210px; height: auto; }
-#eolStory { font: 700 18px/1.3 var(--font-head); overflow-wrap: anywhere; }
-#eolStory small { display: block; margin-bottom: 4px; color: var(--muted); font: 500 12px/1.4 var(--font-mono); }
+.eol-example { position: relative; overflow: hidden; }
+.eol-example img { display: block; width: 100%; height: auto; }
+.eol-example .hot { left: 4.7%; top: 15%; width: 90.6%; height: 8.3%; }
 .eol-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr)); gap: 8px; }
 .eol-slot { display: grid; place-items: center; padding: 12px 4px; font-size: 14px; font-weight: 600; background: #f1f5f8; border: 2px solid transparent; border-radius: 6px; }
 .eol-columns .eol-slot { min-height: 84px; }
