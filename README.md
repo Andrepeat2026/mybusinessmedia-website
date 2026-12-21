@@ -1,6 +1,6 @@
 # MYbusinessmedia website
 
-De nieuwe website van MYbusinessmedia B.V. (Deventer): vakbladen, websites, nieuwsbrieven, events en online marketing voor de technische industrie. Gebouwd door Resolve IT op basis van de demo van oktober 2026, nu als eigen project.
+De nieuwe website van MYbusinessmedia B.V. (Deventer): vakbladen, websites, nieuwsbrieven en events voor de technische industrie. Gebouwd door Resolve IT op basis van de demo van oktober 2026, nu als eigen project.
 
 **Deze website staat los van MYbusinessmedia Core (het CRM) en van Salesforce.** Er is geen code, geen database en geen sleutel gedeeld. Wie aan deze repo werkt, kan dus niets in het CRM aanpassen. De demo-koppeling tussen website en CRM (formulieren die direct als lead verschenen, "Verbonden met Core", het datalaagschema) is bewust niet meegenomen.
 

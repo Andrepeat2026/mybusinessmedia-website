@@ -39,12 +39,11 @@
   function nextPrint(bid) { var t = brandTitles(bid).filter(function (x) { return x.kind === 'Print'; })[0]; return t ? upcoming(t.id, 1)[0] : null; }
 
   // Publieke cijfers per titel (mybusinessmedia.nl). Waarden komen uit MR.db.brands, maar alleen deze velden worden getoond.
-  var STATS = { va: ['circulation', 'reach', 'pageviews', 'nbSubs'], vabe: [], eol: ['pageviews', 'nbSubs'], ab: ['circulation'], con: ['circulation'], eld: ['circulation', 'nbSubs'], kr: ['circulation'], las: [], swz: ['circulation', 'pageviews'], safety: ['nbSubs'], wl: [], sem: [] };
+  var STATS = { va: ['circulation', 'reach', 'pageviews', 'nbSubs'], vabe: [], eol: ['pageviews', 'nbSubs'], ab: ['circulation'], con: ['circulation'], eld: ['circulation', 'nbSubs'], kr: ['circulation'], las: [], swz: ['circulation', 'pageviews'], safety: ['nbSubs'], wl: [] };
   function statLabel(bid, key) { return { circulation: 'oplage', reach: 'bereik', pageviews: 'pageviews/mnd', nbSubs: bid === 'eld' ? 'e-zine' : bid === 'safety' ? 'Safety Update' : 'nieuwsbrief' }[key]; }
   function statsOf(b) { return (STATS[b.id] || []).filter(function (k) { return b[k]; }).map(function (k) { return { v: num(b[k]), l: statLabel(b.id, k), k: k }; }); }
-  var KIND = { Print: ['Print', 'print'], Website: ['Web', 'web'], Nieuwsbrief: ['Nieuwsbrief', 'mail'], Branchegids: ['Branchegids', 'guide'], Event: ['Event', 'event'], SEM: ['Online marketing', 'ads'] };
+  var KIND = { Print: ['Print', 'print'], Website: ['Web', 'web'], Nieuwsbrief: ['Nieuwsbrief', 'mail'], Branchegids: ['Branchegids', 'guide'], Event: ['Event', 'event'] };
   function channelsOf(b) {
-    if (b.id === 'sem') return [['SEA', 'ads'], ['SEO', 'search'], ['Websites', 'site'], ['D.I.P.', 'dip']];
     var seen = {}; return brandTitles(b.id).map(function (t) { return KIND[t.kind]; }).filter(function (k) { if (!k || seen[k[0]]) return false; seen[k[0]] = 1; return true; });
   }
   var LOGOS = { va: 'site/img/logo-vraagenaanbod.svg', eol: 'site/img/logo-engineersonline.svg', swz: 'site/img/logo-swzmaritime.png' };
@@ -136,9 +135,9 @@
   }
   function coverCss(b, opt) {
     opt = opt || {};
-    var ed =opt.edition || (b.id !== 'sem' ? nextPrint(b.id) : null);
-    var label = ed ? ed.code.split(' ').pop() : (b.id === 'sem' ? 'diensten' : b.site.split('/')[0]);
-    var theme = opt.theme || (ed && ed.theme) || (b.id === 'safety' ? 'Machineveiligheid' : b.id === 'sem' ? 'Online gevonden worden' : b.short);
+    var ed = opt.edition || nextPrint(b.id);
+    var label = ed ? ed.code.split(' ').pop() : b.site.split('/')[0];
+    var theme = opt.theme || (ed && ed.theme) || (b.id === 'safety' ? 'Machineveiligheid' : b.short);
     var sub = b.id === 'va' ? 'Midden in de maak' : b.tagline;
     var fs = Math.min(12.5, 86 / (0.66 * b.name.length));
     return '<div class="cover" style="' + cv(b.color) + ';--bgc:' + tint(b.color, 0.09) + '"><div class="mast"><b style="font-size:' + fs.toFixed(2) + 'cqw">' + esc(b.name) + '</b><small><span>' + esc(label) + '</span><span>' + esc(b.lang === 'EN' ? 'EN' : 'NL') + '</span></small></div>' +
@@ -202,7 +201,7 @@
     g.innerHTML = list.map(function (b) {
       var st = statsOf(b).slice(0, 4);
       var ch = channelsOf(b);
-      return '<article class="tcard rv' + (b.id === 'sem' ? ' oms' : '') + '" data-brand="' + b.id + '" style="' + cv(b.color) + '">' +
+      return '<article class="tcard rv" data-brand="' + b.id + '" style="' + cv(b.color) + '">' +
         tcardVisual(b) +
         '<div class="tcard-top"><div><span class="ent">' + esc(entityName(b.entity)) + (b.lang === 'EN' ? ' · Engelstalig' : '') + '</span><h3>' + esc(b.name) + '</h3><div class="tl">' + esc(b.tagline) + '</div></div></div>' +
         '<div class="channels">' + ch.map(function (c) { return '<span class="ch">' + icon(c[1]) + esc(c[0]) + '</span>'; }).join('') + '</div>' +
@@ -215,8 +214,7 @@
   // Beeldstrook bovenaan een titelkaart: echte cover en/of de website in een laptopframe.
   function tcardVisual(b) {
     var cov = IMG.cover[b.id], scr = IMG.screen[b.id], inner = '';
-    if (b.id === 'sem') inner = '<div class="tv-photo">' + imgTag('photos/case-vanwees.webp', 'Twee medewerkers van Van Wees Waalwijk aan tafel, met een 3D-model op het scherm') + '<span class="tv-chip">Klantcase Van Wees Waalwijk</span></div>';
-    else if (cov && scr) inner = '<div class="tv-laptop">' + laptop(b.id, true) + '</div><div class="tv-cover">' + coverHTML(b) + '</div>';
+    if (cov && scr) inner = '<div class="tv-laptop">' + laptop(b.id, true) + '</div><div class="tv-cover">' + coverHTML(b) + '</div>';
     else if (cov) inner = '<div class="tv-cover solo">' + coverHTML(b) + '</div>';
     else if (scr) inner = '<div class="tv-laptop wide">' + laptop(b.id, true) + '</div>' + (b.id === 'eol' ? '<div class="tv-cover tablet"><div class="cover-real">' + imgTag('covers/eol-nieuwsbrief.webp', 'Engineersonline-nieuwsbrief op een tablet', 'cover-photo') + '</div></div>' : IMG.mobile[b.id] ? '<div class="tv-phone">' + phone(b.id, true) + '</div>' : '');
     return '<div class="tvis" style="--bgc:' + tint(b.color, 0.12) + '">' + inner + '</div>';
@@ -227,7 +225,6 @@
     if (IMG.screen[b.id]) out += '<figure class="dlg-devices' + (IMG.mobile[b.id] ? '' : ' solo') + '">' + laptop(b.id) + phone(b.id) + '<figcaption>' + esc(siteOf(b)) + ' zoals bezoekers het nu zien' + (IMG.mobile[b.id] ? ', op desktop en mobiel' : '') + '</figcaption></figure>';
     if (b.id === 'swz') out += '<figure class="dlg-photo">' + imgTag('photos/swz-coverfoto-okt-2026.webp', 'Coverfoto SWZ|Maritime oktober 2026: het 69 meter lange zeiljacht Zero van Vitters (foto Tom van Oossanen, Vitters Shipyard)') + '<figcaption>Coverfoto van het oktobernummer 2026 (foto Tom van Oossanen, Vitters Shipyard)</figcaption></figure>';
     if (b.id === 'safety') out += '<div class="dlg-photos">' + imgTag('photos/safety-zaal.webp', 'Bezoekers in de zaal van het SAFETY Event') + imgTag('photos/safety-stands.webp', 'Gesprekken bij de stands op het SAFETY Event') + '</div>';
-    if (b.id === 'sem') out += '<figure class="dlg-photo">' + imgTag('photos/case-vanwees-werkplaats.webp', 'Werkplaats van Van Wees Waalwijk') + '<figcaption>Klantcase Van Wees Waalwijk: nieuwe website en SEO om het brede dienstenpakket online zichtbaar te maken</figcaption></figure>';
     return out;
   }
 
@@ -249,7 +246,7 @@
     var edHtml = eds.length ? '<ul class="ed-list">' + eds.map(function (e) { return '<li><span class="code">' + esc(e.code) + '</span><span><b>' + esc(e.theme || 'Editie ' + e.number) + '</b></span><span class="when">verschijnt ' + dateNl(e.date) + '<br>sluiting ' + dateNl(e.closing) + '</span></li>'; }).join('') + '</ul>'
       : nb ? '<ul class="ed-list">' + upcoming(nb.id, 4).map(function (e) { return '<li><span class="code">' + esc(nb.code) + '</span><span>' + esc(dayNl(e.date)) + '</span><span class="when">sluiting ' + dateNl(e.closing) + '</span></li>'; }).join('') + '</ul>'
       : bid === 'safety' ? '<p>SAFETY Event 2027 en het gratis SAFETY-webinar op 11 en 12 november.</p>' : '<p class="muted">Doorlopend zichtbaar, per maand of per jaar.</p>';
-    var prods = products.filter(function (p) { return ts.some(function (t) { return t.id === p.titleId; }) && /ADV|WEB|NB|GIDS|EVENT|SEM/.test(p.type) && p.price > 0; });
+    var prods = products.filter(function (p) { return ts.some(function (t) { return t.id === p.titleId; }) && /ADV|WEB|NB|GIDS|EVENT/.test(p.type) && p.price > 0; });
     var seen = {}; prods = prods.filter(function (p) { if (seen[p.name]) return false; seen[p.name] = 1; return true; }).slice(0, 8);
     var abo = print ? [product(print.code + 'JRBIN'), product(print.code + 'PRFABO')].filter(Boolean) : [];
     var logo = LOGOS[bid] ? '<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:inline-block"><img src="' + LOGOS[bid] + '" alt="Logo ' + esc(b.name) + '" style="height:30px;width:auto"></div>' : '';
@@ -259,10 +256,10 @@
       (logo || st.length ? '<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">' + logo + (st.length ? '<div class="stats" style="flex:1;min-width:min(100%,240px);grid-template-columns:repeat(auto-fit,minmax(118px,1fr))">' + st.map(function (s) { return '<div class="stat"><b>' + s.v + '</b><span>' + esc(s.l) + '</span></div>'; }).join('') + '</div>' : '') + '</div>' : '') +
       '<div><h4>Voor wie</h4><p style="margin:0">' + esc(b.audience) + (b.nbFreq ? '. Nieuwsbrief: ' + esc(b.nbFreq) + '.' : '.') + (bid === 'va' ? ' Vraag&amp;Aanbod bestaat al meer dan 125 jaar.' : '') + (b.lang === 'EN' ? ' Engelstalig.' : '') + '</p></div>' +
       '<div class="dlg-cols"><div><h4>' + (print ? 'Komende edities en thema\'s' : nb ? 'Komende nieuwsbrieven' : 'Planning') + '</h4>' + edHtml + '</div>' +
-      '<div><h4>' + (bid === 'sem' ? 'Diensten' : 'Advertentievormen') + '</h4>' + (prods.length ? '<ul class="price-list">' + prods.map(function (p) { return '<li><span>' + esc(p.name) + '</span><span>' + money(p.price) + (p.unit === 'maand' ? ' p/m' : p.unit === 'jaar' ? ' p/j' : '') + '</span></li>'; }).join('') + '</ul>' : '<p class="muted">Op aanvraag.</p>') +
+      '<div><h4>Advertentievormen</h4>' + (prods.length ? '<ul class="price-list">' + prods.map(function (p) { return '<li><span>' + esc(p.name) + '</span><span>' + money(p.price) + (p.unit === 'maand' ? ' p/m' : p.unit === 'jaar' ? ' p/j' : '') + '</span></li>'; }).join('') + '</ul>' : '<p class="muted">Op aanvraag.</p>') +
       (abo.length ? '<h4 style="margin-top:18px">Abonnement</h4><ul class="price-list">' + abo.map(function (p) { return '<li><span>' + esc(p.aboKind === 'Proef' ? 'Proefabonnement (3 edities)' : 'Jaarabonnement print + digitaal') + '</span><span>' + (p.price ? money(p.price) + ' p/j' : 'gratis') + '</span></li>'; }).join('') + '</ul>' : '') + '</div></div>' +
             '<div class="dlg-actions">' +
-      (bid === 'sem' ? '<a class="btn primary" href="#online-marketing" data-close>Plan een adviesgesprek</a>' : bid === 'safety' ? '<a class="btn primary" href="#events" data-close>Naar SAFETY Event 2027</a>' : cfgT ? '<button type="button" class="btn primary" data-advertise="' + esc(cfgT.id) + '">Adverteren in ' + esc(b.short) + '</button>' : '<a class="btn primary" href="#mediakit" data-close>Mediakit 2027 aanvragen</a>') +
+      (bid === 'safety' ? '<a class="btn primary" href="#events" data-close>Naar SAFETY Event 2027</a>' : cfgT ? '<button type="button" class="btn primary" data-advertise="' + esc(cfgT.id) + '">Adverteren in ' + esc(b.short) + '</button>' : '<a class="btn primary" href="#mediakit" data-close>Mediakit 2027 aanvragen</a>') +
       (print ? '<button type="button" class="btn" data-subscribe="' + print.code + '">Abonneren</button>' : '') +
       (nb ? '<button type="button" class="btn" data-newsletter="' + nb.code + '">Nieuwsbrief ontvangen</button>' : '') +
       '<a class="btn" href="https://www.' + esc(b.site.split('/')[0]) + '" target="_blank" rel="noopener">' + esc(b.site.split('/')[0]) + '</a></div></div>';
@@ -303,7 +300,7 @@
   }
   function renderMediakitBrands() {
     var box = $('#mkBrands'); if (!box) return;
-    box.innerHTML = brands.filter(function (b) { return b.id !== 'wl'; }).map(function (b) { return '<label class="check"><input type="checkbox" name="brands" value="' + b.id + '"> ' + esc(b.id === 'sem' ? 'Online marketing' : b.name) + '</label>'; }).join('');
+    box.innerHTML = brands.filter(function (b) { return b.id !== 'wl'; }).map(function (b) { return '<label class="check"><input type="checkbox" name="brands" value="' + b.id + '"> ' + esc(b.name) + '</label>'; }).join('');
   }
 
   // ---------- campagneconfigurator ----------
@@ -487,28 +484,17 @@
   function renderNbOpts() {
     var box = $('#nbOpts'); if (!box || !MR || !MR.ref) return;
     box.innerHTML = MR.ref.OPTINS.filter(function (o) { return o.kind === 'Nieuwsbrief'; }).map(function (o) {
-      var b = brand(o.brand); var subs = (STATS[o.brand] || []).indexOf('nbSubs') > -1 && b.nbSubs ? ' · ' + num(b.nbSubs) + ' abonnees' : '';
+      var b = brand(o.brand); var subs = b && (STATS[o.brand] || []).indexOf('nbSubs') > -1 && b.nbSubs ? ' · ' + num(b.nbSubs) + ' abonnees' : '';
       return '<label class="nb-opt"><input type="checkbox" name="list" value="' + o.id + '"><span><b>' + esc(o.id === 'mbm' ? 'Nieuws voor adverteerders' : o.label) + '</b><small>' + esc((o.id === 'mbm' ? 'MYbusinessmedia' : b.nbFreq || '') + subs) + '</small></span></label>';
     }).join('');
   }
 
   // ---------- footer en contact ----------
   function renderFooter() {
-    var ul = $('#footTitles'); if (ul) ul.innerHTML = brands.filter(function (b) { return b.id !== 'sem'; }).map(function (b) { return '<li><a href="#titels" data-brand="' + b.id + '">' + esc(b.name) + '</a></li>'; }).join('');
+    var ul = $('#footTitles'); if (ul) ul.innerHTML = brands.map(function (b) { return '<li><a href="#titels" data-brand="' + b.id + '">' + esc(b.name) + '</a></li>'; }).join('');
     var sel = $('#contactBrand'); if (sel) sel.innerHTML += brands.map(function (b) { return '<option value="' + b.id + '">' + esc(b.name) + '</option>'; }).join('');
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
   }
-  function renderSvcViz() {
-    var V = {
-      bars: '<svg viewBox="0 0 200 56" preserveAspectRatio="none"><g fill="#ee7a1c">' + [14, 20, 18, 28, 26, 36, 44].map(function (h, i) { return '<rect x="' + (12 + i * 26) + '" y="' + (52 - h) + '" width="16" height="' + h + '" rx="3" opacity="' + (0.35 + i * 0.1) + '"/>'; }).join('') + '</g></svg>',
-      rank: '<svg viewBox="0 0 200 56"><g font-family="JetBrains Mono, monospace" font-size="9" fill="#5b6a7f"><text x="12" y="16">3.</text><text x="12" y="32" fill="#b85a0c" font-weight="600">1.</text><text x="12" y="48">2.</text></g><rect x="30" y="9" width="120" height="8" rx="4" fill="#cfd7e2"/><rect x="30" y="25" width="150" height="8" rx="4" fill="#ee7a1c"/><rect x="30" y="41" width="100" height="8" rx="4" fill="#cfd7e2"/><path d="M188 36 V22 M182 28 L188 21 L194 28" stroke="#1f8a4c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
-      site: '<svg viewBox="0 0 200 56"><rect x="40" y="6" width="120" height="44" rx="5" fill="#fff" stroke="#cfd7e2"/><rect x="40" y="6" width="120" height="9" rx="4" fill="#18375f"/><rect x="48" y="21" width="50" height="22" rx="3" fill="#ee7a1c" opacity=".85"/><rect x="104" y="22" width="48" height="5" rx="2" fill="#cfd7e2"/><rect x="104" y="31" width="36" height="5" rx="2" fill="#cfd7e2"/></svg>',
-      dip: '<svg viewBox="0 0 200 56"><path d="M100 6 L150 20 L100 34 L50 20 Z" fill="#ee7a1c" opacity=".9"/><path d="M50 28 L100 42 L150 28" fill="none" stroke="#18375f" stroke-width="2.5"/><path d="M50 36 L100 50 L150 36" fill="none" stroke="#cfd7e2" stroke-width="2.5"/></svg>',
-      social: '<svg viewBox="0 0 200 56"><g stroke="#cfd7e2" stroke-width="2"><line x1="100" y1="28" x2="50" y2="14"/><line x1="100" y1="28" x2="58" y2="46"/><line x1="100" y1="28" x2="150" y2="12"/><line x1="100" y1="28" x2="148" y2="44"/></g><circle cx="100" cy="28" r="10" fill="#ee7a1c"/><g fill="#18375f"><circle cx="50" cy="14" r="6"/><circle cx="58" cy="46" r="6"/><circle cx="150" cy="12" r="6"/><circle cx="148" cy="44" r="6"/></g></svg>',
-    };
-    $$('[data-viz]').forEach(function (el) { el.innerHTML = V[el.dataset.viz] || ''; var s = el.firstChild; if (s) { s.style.width = '100%'; s.style.height = '100%'; } });
-  }
-
   // ---------- formulieren ----------
   var MULTI = { brands: 1, list: 1, interest: 1, days: 1 };
   function collect(f) {
@@ -595,7 +581,6 @@
     },
     contact: function (f, v) { return { brand: v.brand || null, titleCode: v.brand ? titleCodeOf(v.brand) : null, fields: { topic: v.topic, brand: v.brand || null }, summary: v.topic }; },
     vacature: function (f, v) { return { fields: { discipline: v.discipline, linkedin: v.linkedin || null }, message: v.message, summary: v.discipline }; },
-    'online-marketing': function (f, v) { var i = v.interest || []; return { brand: 'sem', titleCode: 'SEM', message: 'Adviesgesprek online marketing' + (i.length ? ': ' + i.join(', ') : '') + (v.url ? '. Website: ' + v.url : '') + '.', fields: { interest: i, url: v.url || null, productInterest: ['SEA / SEO'] }, summary: i.join(', ') || 'online marketing' }; },
   };
   function handleSubmit(f) {
     if (!window.MBMForms) return;
@@ -654,7 +639,7 @@
     if ('IntersectionObserver' in window) {
       var links = $$('a', nav);
       var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id); }); }); }, { rootMargin: '-45% 0px -50% 0px' });
-      ['titels', 'adverteren', 'abonneren', 'online-marketing', 'events', 'nieuws', 'over-ons', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+      ['titels', 'adverteren', 'abonneren', 'events', 'nieuws', 'over-ons', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
     }
     bindDialog($('#titleDlg'));
   }
@@ -712,7 +697,6 @@
     if (/nieuwsbrief|e-zine|newsletter|inbox/.test(t)) return { html: 'We hebben nieuwsbrieven per vakgebied, van Vraag&amp;Aanbod tot de SWZ Newsletter. Kies ze ' + link('#nieuwsbrief', 'hier') + '; je aanmelding staat direct als opt-in in onze Core.' };
     if (/safety|event|webinar|machineveilig|congres/.test(t)) { var ev = DB && DB.events.filter(function (e) { return e.id === 'ev1'; })[0]; return { html: 'Het SAFETY Event 2027 is op ' + (ev ? esc(d(ev.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })) : '2027') + '. Daarvoor is er een gratis SAFETY-webinar op 11 en 12 november. Aanmelden kan ' + link('#events', 'hier') + '.' }; }
     if (/oplage|bereik|lezers|pageview|hoeveel|doelgroep/.test(t)) return { html: 'Samen bereiken onze titels meer dan 200.000 vakprofessionals en mkb\'ers. Vraag&amp;Aanbod heeft een oplage van 10.000 en een bereik van 30.000, Engineersonline trekt 65.000 pageviews per maand en de nieuwsbrief gaat naar 20.000 engineers. Per titel zie je de cijfers bij ' + link('#titels', 'Titels') + '.' };
-    if (/online marketing|\bsea\b|\bseo\b|google|website|vindbaar/.test(t)) return { html: 'We helpen mkb\'ers met SEA, SEO, websites en het Digitaal Informatie Platform. Plan een ' + link('#online-marketing', 'adviesgesprek') + '.' };
     if (/vacature|werken|solliciteer|baan/.test(t)) return { html: 'Leuk dat je interesse hebt! Stuur een ' + link('#werken-bij', 'open sollicitatie') + '.' };
     if (/^(hoi|hallo|hey|goedemorgen|goedemiddag|dag)\b/.test(t)) return { html: 'Hoi! Vraag me gerust iets over adverteren, deadlines, abonnementen of het SAFETY Event.' };
     return null;
@@ -728,8 +712,8 @@
     renderFormats(); renderMediakitBrands();
     renderMatrix(); renderLines(); renderSummary(); bindConfigurator();
     renderAboTitles(); renderAbo();
-    renderEvent(); renderNews(); renderRail(); renderNbOpts(); renderFooter(); renderSvcViz();
-    $$('.sec-head, .svc, .person, .crow, .lnode, .fact').forEach(function (e) { e.classList.add('rv'); });
+    renderEvent(); renderNews(); renderRail(); renderNbOpts(); renderFooter();
+    $$('.sec-head, .person, .crow, .lnode, .fact').forEach(function (e) { e.classList.add('rv'); });
     observe();
     heroStream();
   }

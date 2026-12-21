@@ -18,8 +18,7 @@
       {"id":"las","name":"Lastechniek","short":"LAS","entity":"ind","color":"#c2410c","accent":"#f97316","site":"lastechniek.nl","tagline":"Vakblad voor verbindingstechniek","audience":"Lassers, lasingenieurs en metaalbewerkers","circulation":3000,"lang":"NL"},
       {"id":"swz","name":"SWZ|Maritime","short":"SWZ","entity":"mar","color":"#049bce","accent":"#03698c","site":"swzmaritime.nl","tagline":"Maritime technology and shipping","audience":"Vakprofessionals in de maritieme sector","circulation":3500,"reach":13500,"pageviews":58000,"nbSubs":2250,"nbFreq":"weekly (Thu)","lang":"EN"},
       {"id":"safety","name":"SAFETY","short":"Safety","entity":"eng","color":"#e3a008","accent":"#111827","site":"safetyevent.nl","tagline":"Praktische antwoorden op al je vragen over machineveiligheid","audience":"Vakspecialisten industriële veiligheid","nbSubs":3000,"nbFreq":"Safety Update (maandelijks)","lang":"NL"},
-      {"id":"wl","name":"Wie Levert","short":"WL","entity":"ind","color":"#0f766e","accent":"#14b8a6","site":"wielevert.nl","tagline":"Leveranciersgids voor inkopers","audience":"Inkopers in Nederland","lang":"NL"},
-      {"id":"sem","name":"Online marketing","short":"SEM","entity":"oms","color":"#ee7a1c","accent":"#18375f","site":"mybusinessmedia.nl/online-marketing-diensten","tagline":"SEA, SEO, websites en het Digitaal Informatie Platform","audience":"Mkb-bedrijven die online gevonden willen worden","lang":"NL"}
+      {"id":"wl","name":"Wie Levert","short":"WL","entity":"ind","color":"#0f766e","accent":"#14b8a6","site":"wielevert.nl","tagline":"Leveranciersgids voor inkopers","audience":"Inkopers in Nederland","lang":"NL"}
     ],
     titles: [
       {"id":"ti1","code":"VEA","brandId":"va","kind":"Print","name":"Vraag&Aanbod","soort":"ADV","perYear":10,"entity":"ind","color":"#d0001d","lang":"NL","active":true,"link":"https://www.vraagenaanbod.nl","welcome":"Welkom als abonnee van Vraag&Aanbod. Je ontvangt het magazine 10x per jaar per post en hebt direct toegang tot alle artikelen op vraagenaanbod.nl.","trial":"Proefabonnement: drie edities Vraag&Aanbod gratis. Daarna wordt het automatisch een jaarabonnement, tenzij je het voor de derde editie stopzet.","cancel":"Opzeggen kan tot één maand voor het einde van de abonnementsperiode via klantenservice@mybusinessmedia.nl of 0570 - 50 43 25.","receives":"10 edities print, digitale editie, onbeperkt toegang tot vraagenaanbod.nl en de nieuwsbrief."},
@@ -47,8 +46,7 @@
       {"id":"ti23","code":"SWN","brandId":"swz","kind":"Nieuwsbrief","name":"SWZ Newsletter","soort":"Nieuwsbrief","perYear":52,"entity":"mar","color":"#049bce","lang":"EN","active":true,"link":"https://www.swzmaritime.nl","welcome":"","trial":"","cancel":"","receives":""},
       {"id":"ti24","code":"SFN","brandId":"safety","kind":"Nieuwsbrief","name":"Safety Update","soort":"Nieuwsbrief","perYear":10,"entity":"eng","color":"#e3a008","lang":"NL","active":true,"link":"https://www.safetyevent.nl","welcome":"","trial":"","cancel":"","receives":""},
       {"id":"ti25","code":"ENE","brandId":"safety","kind":"Event","name":"SAFETY Event","soort":"CONGRESSPONS","perYear":1,"entity":"eng","color":"#e3a008","lang":"NL","active":true,"link":"https://www.safetyevent.nl","welcome":"","trial":"","cancel":"","receives":""},
-      {"id":"ti26","code":"WLE","brandId":"wl","kind":"Branchegids","name":"Wie Levert","soort":"Webvertising","perYear":1,"entity":"ind","color":"#0f766e","lang":"NL","active":true,"link":"https://www.wielevert.nl","welcome":"","trial":"","cancel":"","receives":""},
-      {"id":"ti27","code":"SEM","brandId":"sem","kind":"SEM","name":"Online marketing diensten","soort":"SEM","perYear":12,"entity":"oms","color":"#ee7a1c","lang":"NL","active":true,"link":"https://www.mybusinessmedia.nl","welcome":"","trial":"","cancel":"","receives":""}
+      {"id":"ti26","code":"WLE","brandId":"wl","kind":"Branchegids","name":"Wie Levert","soort":"Webvertising","perYear":1,"entity":"ind","color":"#0f766e","lang":"NL","active":true,"link":"https://www.wielevert.nl","welcome":"","trial":"","cancel":"","receives":""}
     ],
     products: [
       {"id":"pr1","code":"VEA | 1/1","name":"1/1 pagina","family":"VEA - ADV","titleId":"ti1","type":"ADV","format":"1/1","price":2950,"unit":"plaatsing","interval":"One Off","active":true},
@@ -347,22 +345,6 @@
       {"id":"pr294","code":"PREMIUM PAKKET","name":"Safety Event Premium Partnerpakket","family":"- CONGRESSPONS","titleId":"ti25","type":"EVENT","format":"PREMIUM PAKKET","price":12500,"unit":"stuk","interval":"One Off","active":true},
       {"id":"pr295","code":"WEBINAR | PAKKET","name":"Webinar Full-Service","family":"ENE - ADV","titleId":"ti25","type":"EVENT","format":"WEBINAR | PAKKET","price":2950,"unit":"stuk","interval":"One Off","active":true},
       {"id":"pr296","code":"WEBVISIBILITY | PAKKET","name":"Webinar Visibility","family":"ENE - ADV","titleId":"ti25","type":"EVENT","format":"WEBVISIBILITY | PAKKET","price":1450,"unit":"stuk","interval":"One Off","active":true},
-      {"id":"pr297","code":"ADWORDS","name":"Adwords campagne (beheer)","family":"- SEM","titleId":"ti27","type":"SEM","format":"ADWORDS","price":450,"unit":"maand","interval":"Monthly","active":true},
-      {"id":"pr298","code":"SEB","name":"SEA Basic","family":"- SEM","titleId":"ti27","type":"SEM","format":"SEB","price":295,"unit":"maand","interval":"Monthly","active":true},
-      {"id":"pr299","code":"SIB","name":"SEO Improver Basic","family":"- SEM","titleId":"ti27","type":"SEM","format":"SIB","price":395,"unit":"maand","interval":"Monthly","active":true},
-      {"id":"pr300","code":"SME","name":"Social Media","family":"- SEM","titleId":"ti27","type":"SEM","format":"SME","price":495,"unit":"maand","interval":"Monthly","active":true},
-      {"id":"pr301","code":"SIP","name":"Online marketing","family":"- SEM","titleId":"ti27","type":"SEM","format":"SIP","price":650,"unit":"maand","interval":"Monthly","active":true},
-      {"id":"pr302","code":"BASICSITE","name":"Basic Website","family":"- SEM","titleId":"ti27","type":"SEM","format":"BASICSITE","price":2950,"unit":"stuk","interval":"One Off","active":true},
-      {"id":"pr303","code":"MST","name":"Minisite","family":"- SEM","titleId":"ti27","type":"SEM","format":"MST","price":1450,"unit":"stuk","interval":"One Off","active":true},
-      {"id":"pr304","code":"P05","name":"Landingspages 5","family":"- SEM","titleId":"ti27","type":"SEM","format":"P05","price":1250,"unit":"stuk","interval":"One Off","active":true},
-      {"id":"pr305","code":"P10","name":"Landingspages 10","family":"- SEM","titleId":"ti27","type":"SEM","format":"P10","price":2150,"unit":"stuk","interval":"One Off","active":true},
-      {"id":"pr306","code":"RESTYLE","name":"Website restyle","family":"- SEM","titleId":"ti27","type":"SEM","format":"RESTYLE","price":3950,"unit":"stuk","interval":"One Off","active":true},
-      {"id":"pr307","code":"HOSTING","name":"Hosting website","family":"- SEM","titleId":"ti27","type":"SEM","format":"HOSTING","price":25,"unit":"maand","interval":"Monthly","active":true},
-      {"id":"pr308","code":"Domeinnaam","name":"Domeinnaam","family":"- SEM","titleId":"ti27","type":"SEM","format":"Domeinnaam","price":15,"unit":"jaar","interval":"Yearly","active":true},
-      {"id":"pr309","code":"AVG PAKKET","name":"AVG Pakket - Cookiebot","family":"- SEM","titleId":"ti27","type":"SEM","format":"AVG PAKKET","price":12,"unit":"maand","interval":"Monthly","active":true},
-      {"id":"pr310","code":"TEKST SCHRIJVEN","name":"Tekst schrijven (per uur)","family":"- SEM","titleId":"ti27","type":"SEM","format":"TEKST SCHRIJVEN","price":95,"unit":"stuk","interval":"One Off","active":true},
-      {"id":"pr311","code":"VEA | DIP","name":"D.I.P. Digitaal Informatie Platform vraagenaanbod.nl","family":"- SEM","titleId":"ti27","type":"SEM","format":"VEA | DIP","price":1950,"unit":"jaar","interval":"Yearly","active":true},
-      {"id":"pr312","code":"EOL | DIP","name":"D.I.P. Digitaal Informatie Platform engineersonline.nl","family":"- SEM","titleId":"ti27","type":"SEM","format":"EOL | DIP","price":1950,"unit":"jaar","interval":"Yearly","active":true},
       {"id":"pr313","code":"Administratiekosten","name":"Administratiekosten","family":"Artikelgroep 1","titleId":null,"type":"OVERIG","format":"Administratiekosten","price":15,"unit":"stuk","interval":"One Off","active":true},
       {"id":"pr314","code":"Opmaakkosten","name":"Opmaakkosten","family":"Artikelgroep 1","titleId":null,"type":"OVERIG","format":"Opmaakkosten","price":125,"unit":"stuk","interval":"One Off","active":true},
       {"id":"pr315","code":"Korting 10%","name":"Korting 10%","family":"Artikelgroep 1","titleId":null,"type":"OVERIG","format":"Korting 10%","price":0,"unit":"stuk","interval":"One Off","active":true},
@@ -395,7 +377,6 @@
       {"id":"ed216","titleId":"ti17","code":"KRW 2026-06","number":"6","name":"kunststofenrubber.nl 2026-06","date":"2026-06-01","weekday":"Maandag","status":"Uitgegeven","closing":"2026-05-27","end":"2026-07-01"},
       {"id":"ed256","titleId":"ti20","code":"LTO 2026-06","number":"6","name":"lastechniek.nl 2026-06","date":"2026-06-01","weekday":"Maandag","status":"Uitgegeven","closing":"2026-05-27","end":"2026-07-01"},
       {"id":"ed291","titleId":"ti22","code":"SWW 2026-06","number":"6","name":"swzmaritime.nl 2026-06","date":"2026-06-01","weekday":"Maandag","status":"Uitgegeven","closing":"2026-05-27","end":"2026-07-01"},
-      {"id":"ed325","titleId":"ti27","code":"SEM 2026-06","number":"6","name":"Online marketing diensten 2026-06","date":"2026-06-01","weekday":"Maandag","status":"Uitgegeven","closing":"2026-05-11"},
       {"id":"ed275","titleId":"ti21","code":"SWZ 2026-04","number":"4","name":"SWZ|Maritime 2026-04","date":"2026-06-10","weekday":"Woensdag","status":"Uitgegeven","closing":"2026-05-27","theme":"Offshore and wind"},
       {"id":"ed184","titleId":"ti14","code":"ELD 2026-02","number":"2","name":"Elektro-Data 2026-02","date":"2026-06-16","weekday":"Dinsdag","status":"Uitgegeven","closing":"2026-06-02","theme":"Embedded en edge-AI"},
       {"id":"ed4","titleId":"ti1","code":"VEA 2026-04","number":"4","name":"Vraag&Aanbod 2026-04","date":"2026-06-25","weekday":"Donderdag","status":"Uitgegeven","closing":"2026-06-11","theme":"Oppervlaktetechniek"},
@@ -406,7 +387,6 @@
       {"id":"ed217","titleId":"ti17","code":"KRW 2026-07","number":"7","name":"kunststofenrubber.nl 2026-07","date":"2026-07-01","weekday":"Woensdag","status":"Uitgegeven","closing":"2026-06-26","end":"2026-07-31"},
       {"id":"ed257","titleId":"ti20","code":"LTO 2026-07","number":"7","name":"lastechniek.nl 2026-07","date":"2026-07-01","weekday":"Woensdag","status":"Uitgegeven","closing":"2026-06-26","end":"2026-07-31"},
       {"id":"ed292","titleId":"ti22","code":"SWW 2026-07","number":"7","name":"swzmaritime.nl 2026-07","date":"2026-07-01","weekday":"Woensdag","status":"Uitgegeven","closing":"2026-06-26","end":"2026-07-31"},
-      {"id":"ed326","titleId":"ti27","code":"SEM 2026-07","number":"7","name":"Online marketing diensten 2026-07","date":"2026-07-01","weekday":"Woensdag","status":"Uitgegeven","closing":"2026-06-10"},
       {"id":"ed206","titleId":"ti16","code":"KRM 2026-03","number":"3","name":"Kunststof&Rubber 2026-03","date":"2026-07-13","weekday":"Maandag","status":"Uitgegeven","closing":"2026-06-29","theme":"Extrusie"},
       {"id":"ed246","titleId":"ti19","code":"LAS 2026-03","number":"3","name":"Lastechniek 2026-03","date":"2026-07-16","weekday":"Donderdag","status":"Uitgegeven","closing":"2026-07-02","theme":"Welding Week"},
       {"id":"ed276","titleId":"ti21","code":"SWZ 2026-05","number":"5","name":"SWZ|Maritime 2026-05","date":"2026-07-17","weekday":"Vrijdag","status":"Uitgegeven","closing":"2026-07-03","theme":"Marine fuels"},
@@ -419,7 +399,6 @@
       {"id":"ed218","titleId":"ti17","code":"KRW 2026-08","number":"8","name":"kunststofenrubber.nl 2026-08","date":"2026-08-01","weekday":"Zaterdag","status":"Uitgegeven","closing":"2026-07-27","end":"2026-08-31"},
       {"id":"ed258","titleId":"ti20","code":"LTO 2026-08","number":"8","name":"lastechniek.nl 2026-08","date":"2026-08-01","weekday":"Zaterdag","status":"Uitgegeven","closing":"2026-07-27","end":"2026-08-31"},
       {"id":"ed293","titleId":"ti22","code":"SWW 2026-08","number":"8","name":"swzmaritime.nl 2026-08","date":"2026-08-01","weekday":"Zaterdag","status":"Uitgegeven","closing":"2026-07-27","end":"2026-08-31"},
-      {"id":"ed327","titleId":"ti27","code":"SEM 2026-08","number":"8","name":"Online marketing diensten 2026-08","date":"2026-08-01","weekday":"Zaterdag","status":"Uitgegeven","closing":"2026-07-11"},
       {"id":"ed5","titleId":"ti1","code":"VEA 2026-05","number":"5","name":"Vraag&Aanbod 2026-05","date":"2026-08-03","weekday":"Maandag","status":"Uitgegeven","closing":"2026-07-20","theme":"Robotisering"},
       {"id":"ed277","titleId":"ti21","code":"SWZ 2026-06","number":"6","name":"SWZ|Maritime 2026-06","date":"2026-08-24","weekday":"Maandag","status":"Uitgegeven","closing":"2026-08-10","theme":"Yachts"},
       {"id":"ed185","titleId":"ti14","code":"ELD 2026-03","number":"3","name":"Elektro-Data 2026-03","date":"2026-08-28","weekday":"Vrijdag","status":"Uitgegeven","closing":"2026-08-14","theme":"LED en verlichting"},
@@ -430,7 +409,6 @@
       {"id":"ed219","titleId":"ti17","code":"KRW 2026-09","number":"9","name":"kunststofenrubber.nl 2026-09","date":"2026-09-01","weekday":"Dinsdag","status":"Uitgegeven","closing":"2026-08-27","end":"2026-10-01"},
       {"id":"ed259","titleId":"ti20","code":"LTO 2026-09","number":"9","name":"lastechniek.nl 2026-09","date":"2026-09-01","weekday":"Dinsdag","status":"Uitgegeven","closing":"2026-08-27","end":"2026-10-01"},
       {"id":"ed294","titleId":"ti22","code":"SWW 2026-09","number":"9","name":"swzmaritime.nl 2026-09","date":"2026-09-01","weekday":"Dinsdag","status":"Uitgegeven","closing":"2026-08-27","end":"2026-10-01"},
-      {"id":"ed328","titleId":"ti27","code":"SEM 2026-09","number":"9","name":"Online marketing diensten 2026-09","date":"2026-09-01","weekday":"Dinsdag","status":"Uitgegeven","closing":"2026-08-11"},
       {"id":"ed6","titleId":"ti1","code":"VEA 2026-06","number":"6","name":"Vraag&Aanbod 2026-06","date":"2026-09-07","weekday":"Maandag","status":"Uitgegeven","closing":"2026-08-24","theme":"Intern transport"},
       {"id":"ed207","titleId":"ti16","code":"KRM 2026-04","number":"4","name":"Kunststof&Rubber 2026-04","date":"2026-09-11","weekday":"Vrijdag","status":"Uitgegeven","closing":"2026-08-28","theme":"Rubbertechnologie"},
       {"id":"ed247","titleId":"ti19","code":"LAS 2026-04","number":"4","name":"Lastechniek 2026-04","date":"2026-09-15","weekday":"Dinsdag","status":"Uitgegeven","closing":"2026-09-01","theme":"Welding Week"},
@@ -444,7 +422,6 @@
       {"id":"ed220","titleId":"ti17","code":"KRW 2026-10","number":"10","name":"kunststofenrubber.nl 2026-10","date":"2026-10-01","weekday":"Donderdag","status":"Uitgegeven","closing":"2026-09-26","end":"2026-10-31"},
       {"id":"ed260","titleId":"ti20","code":"LTO 2026-10","number":"10","name":"lastechniek.nl 2026-10","date":"2026-10-01","weekday":"Donderdag","status":"Uitgegeven","closing":"2026-09-26","end":"2026-10-31"},
       {"id":"ed295","titleId":"ti22","code":"SWW 2026-10","number":"10","name":"swzmaritime.nl 2026-10","date":"2026-10-01","weekday":"Donderdag","status":"Uitgegeven","closing":"2026-09-26","end":"2026-10-31"},
-      {"id":"ed329","titleId":"ti27","code":"SEM 2026-10","number":"10","name":"Online marketing diensten 2026-10","date":"2026-10-01","weekday":"Donderdag","status":"Uitgegeven","closing":"2026-09-10"},
       {"id":"ed7","titleId":"ti1","code":"VEA 2026-07","number":"7","name":"Vraag&Aanbod 2026-07","date":"2026-10-14","weekday":"Woensdag","status":"Uitgegeven","closing":"2026-09-30","theme":"Lastechniek"},
       {"id":"ed25","titleId":"ti2","code":"VAW 2026-11","number":"11","name":"vraagenaanbod.nl 2026-11","date":"2026-11-01","weekday":"Zondag","status":"Uitgegeven","closing":"2026-10-27","end":"2026-12-01"},
       {"id":"ed67","titleId":"ti5","code":"VRW 2026-11","number":"11","name":"vraagenaanbod.be 2026-11","date":"2026-11-01","weekday":"Zondag","status":"Uitgegeven","closing":"2026-10-27","end":"2026-12-01"},
@@ -453,7 +430,6 @@
       {"id":"ed221","titleId":"ti17","code":"KRW 2026-11","number":"11","name":"kunststofenrubber.nl 2026-11","date":"2026-11-01","weekday":"Zondag","status":"Uitgegeven","closing":"2026-10-27","end":"2026-12-01"},
       {"id":"ed261","titleId":"ti20","code":"LTO 2026-11","number":"11","name":"lastechniek.nl 2026-11","date":"2026-11-01","weekday":"Zondag","status":"Uitgegeven","closing":"2026-10-27","end":"2026-12-01"},
       {"id":"ed296","titleId":"ti22","code":"SWW 2026-11","number":"11","name":"swzmaritime.nl 2026-11","date":"2026-11-01","weekday":"Zondag","status":"Uitgegeven","closing":"2026-10-27","end":"2026-12-01"},
-      {"id":"ed330","titleId":"ti27","code":"SEM 2026-11","number":"11","name":"Online marketing diensten 2026-11","date":"2026-11-01","weekday":"Zondag","status":"Uitgegeven","closing":"2026-10-11"},
       {"id":"ed279","titleId":"ti21","code":"SWZ 2026-08","number":"8","name":"SWZ|Maritime 2026-08","date":"2026-11-05","weekday":"Donderdag","status":"Uitgegeven","closing":"2026-10-22","theme":"Marine fuels"},
       {"id":"ed186","titleId":"ti14","code":"ELD 2026-04","number":"4","name":"Elektro-Data 2026-04","date":"2026-11-09","weekday":"Maandag","status":"Uitgegeven","closing":"2026-10-26","theme":"LED en verlichting"},
       {"id":"ed208","titleId":"ti16","code":"KRM 2026-05","number":"5","name":"Kunststof&Rubber 2026-05","date":"2026-11-11","weekday":"Woensdag","status":"Uitgegeven","closing":"2026-10-28","theme":"Recycling en circulair"},
@@ -491,7 +467,6 @@
       {"id":"ed222","titleId":"ti17","code":"KRW 2026-12","number":"12","name":"kunststofenrubber.nl 2026-12","date":"2026-12-01","weekday":"Dinsdag","status":"Uitgegeven","closing":"2026-11-26","end":"2026-12-31"},
       {"id":"ed262","titleId":"ti20","code":"LTO 2026-12","number":"12","name":"lastechniek.nl 2026-12","date":"2026-12-01","weekday":"Dinsdag","status":"Uitgegeven","closing":"2026-11-26","end":"2026-12-31"},
       {"id":"ed297","titleId":"ti22","code":"SWW 2026-12","number":"12","name":"swzmaritime.nl 2026-12","date":"2026-12-01","weekday":"Dinsdag","status":"Uitgegeven","closing":"2026-11-26","end":"2026-12-31"},
-      {"id":"ed331","titleId":"ti27","code":"SEM 2026-12","number":"12","name":"Online marketing diensten 2026-12","date":"2026-12-01","weekday":"Dinsdag","status":"Uitgegeven","closing":"2026-11-10"},
       {"id":"ed80","titleId":"ti6","code":"VRN 2026-12-02","number":"3","name":"Vraag&Aanbod België nieuwsbrief 2026-12-02","date":"2026-12-02","weekday":"Woensdag","status":"Uitgegeven","closing":"2026-11-29","subject":"Vader en zoon betrekken nieuw pand en kopen twee Okuma's"},
       {"id":"ed161","titleId":"ti12","code":"ABN 2026-12-02","number":"3","name":"Aandrijven&Besturen nieuwsbrief 2026-12-02","date":"2026-12-02","weekday":"Woensdag","status":"Uitgegeven","closing":"2026-11-29","subject":"Hoe word je de snelste autonome racedrone? (video) | Eerst kijken, dan kitten | Marktleiders motorreductoren onveranderd"},
       {"id":"ed41","titleId":"ti3","code":"VAN 2026-12-03","number":"3","name":"Vraag&Aanbod nieuwsbrief 2026-12-03","date":"2026-12-03","weekday":"Donderdag","status":"Uitgegeven","closing":"2026-11-30","subject":"Twee smeden leggen meesterproef af voor hoogste vakbekwaamheid"},
@@ -543,7 +518,6 @@
       {"id":"ed223","titleId":"ti17","code":"KRW 2027-01","number":"1","name":"kunststofenrubber.nl 2027-01","date":"2027-01-01","weekday":"Vrijdag","status":"Actief","closing":"2026-12-27","end":"2027-01-31"},
       {"id":"ed263","titleId":"ti20","code":"LTO 2027-01","number":"1","name":"lastechniek.nl 2027-01","date":"2027-01-01","weekday":"Vrijdag","status":"Actief","closing":"2026-12-27","end":"2027-01-31"},
       {"id":"ed298","titleId":"ti22","code":"SWW 2027-01","number":"1","name":"swzmaritime.nl 2027-01","date":"2027-01-01","weekday":"Vrijdag","status":"Actief","closing":"2026-12-27","end":"2027-01-31"},
-      {"id":"ed332","titleId":"ti27","code":"SEM 2027-01","number":"1","name":"Online marketing diensten 2027-01","date":"2027-01-01","weekday":"Vrijdag","status":"Actief","closing":"2026-12-11"},
       {"id":"ed199","titleId":"ti15","code":"EDN 2027-01-04","number":"8","name":"Elektro-Data e-zine 2027-01-04","date":"2027-01-04","weekday":"Maandag","status":"Actief","closing":"2027-01-01","subject":""},
       {"id":"ed239","titleId":"ti18","code":"KRN 2027-01-04","number":"8","name":"Kunststof&Rubber nieuwsbrief 2027-01-04","date":"2027-01-04","weekday":"Maandag","status":"Actief","closing":"2027-01-01","subject":""},
       {"id":"ed50","titleId":"ti3","code":"VAN 2027-01-05","number":"8","name":"Vraag&Aanbod nieuwsbrief 2027-01-05","date":"2027-01-05","weekday":"Dinsdag","status":"Actief","closing":"2027-01-02","subject":""},
@@ -599,7 +573,6 @@
       {"id":"ed243","titleId":"ti18","code":"KRN 2027-02-01","number":"12","name":"Kunststof&Rubber nieuwsbrief 2027-02-01","date":"2027-02-01","weekday":"Maandag","status":"Actief","closing":"2027-01-29","subject":""},
       {"id":"ed264","titleId":"ti20","code":"LTO 2027-02","number":"2","name":"lastechniek.nl 2027-02","date":"2027-02-01","weekday":"Maandag","status":"Actief","closing":"2027-01-27","end":"2027-03-03"},
       {"id":"ed299","titleId":"ti22","code":"SWW 2027-02","number":"2","name":"swzmaritime.nl 2027-02","date":"2027-02-01","weekday":"Maandag","status":"Actief","closing":"2027-01-27","end":"2027-03-03"},
-      {"id":"ed333","titleId":"ti27","code":"SEM 2027-02","number":"2","name":"Online marketing diensten 2027-02","date":"2027-02-01","weekday":"Maandag","status":"Actief","closing":"2027-01-11"},
       {"id":"ed10","titleId":"ti1","code":"VEA 2027-01","number":"1","name":"Vraag&Aanbod 2027-01","date":"2027-02-02","weekday":"Dinsdag","status":"Actief","closing":"2027-01-19","theme":"Constructie"},
       {"id":"ed58","titleId":"ti3","code":"VAN 2027-02-02","number":"12","name":"Vraag&Aanbod nieuwsbrief 2027-02-02","date":"2027-02-02","weekday":"Dinsdag","status":"Actief","closing":"2027-01-30","subject":""},
       {"id":"ed128","titleId":"ti8","code":"EON 2027-02-02","number":"12","name":"Engineersonline nieuwsbrief 2027-02-02","date":"2027-02-02","weekday":"Dinsdag","status":"Actief","closing":"2027-01-30","subject":""},
@@ -616,7 +589,6 @@
       {"id":"ed225","titleId":"ti17","code":"KRW 2027-03","number":"3","name":"kunststofenrubber.nl 2027-03","date":"2027-03-01","weekday":"Maandag","status":"Actief","closing":"2027-02-24","end":"2027-03-31"},
       {"id":"ed265","titleId":"ti20","code":"LTO 2027-03","number":"3","name":"lastechniek.nl 2027-03","date":"2027-03-01","weekday":"Maandag","status":"Actief","closing":"2027-02-24","end":"2027-03-31"},
       {"id":"ed300","titleId":"ti22","code":"SWW 2027-03","number":"3","name":"swzmaritime.nl 2027-03","date":"2027-03-01","weekday":"Maandag","status":"Actief","closing":"2027-02-24","end":"2027-03-31"},
-      {"id":"ed334","titleId":"ti27","code":"SEM 2027-03","number":"3","name":"Online marketing diensten 2027-03","date":"2027-03-01","weekday":"Maandag","status":"Actief","closing":"2027-02-08"},
       {"id":"ed11","titleId":"ti1","code":"VEA 2027-02","number":"2","name":"Vraag&Aanbod 2027-02","date":"2027-03-11","weekday":"Donderdag","status":"Actief","closing":"2027-02-25","theme":"Precisiebeurs"},
       {"id":"ed210","titleId":"ti16","code":"KRM 2027-02","number":"2","name":"Kunststof&Rubber 2027-02","date":"2027-03-15","weekday":"Maandag","status":"Actief","closing":"2027-03-01","theme":"Composieten"},
       {"id":"ed250","titleId":"ti19","code":"LAS 2027-02","number":"2","name":"Lastechniek 2027-02","date":"2027-03-17","weekday":"Woensdag","status":"Actief","closing":"2027-03-03","theme":"Lasrobots"},
@@ -630,7 +602,6 @@
       {"id":"ed226","titleId":"ti17","code":"KRW 2027-04","number":"4","name":"kunststofenrubber.nl 2027-04","date":"2027-04-01","weekday":"Donderdag","status":"Actief","closing":"2027-03-27","end":"2027-05-01"},
       {"id":"ed266","titleId":"ti20","code":"LTO 2027-04","number":"4","name":"lastechniek.nl 2027-04","date":"2027-04-01","weekday":"Donderdag","status":"Actief","closing":"2027-03-27","end":"2027-05-01"},
       {"id":"ed301","titleId":"ti22","code":"SWW 2027-04","number":"4","name":"swzmaritime.nl 2027-04","date":"2027-04-01","weekday":"Donderdag","status":"Actief","closing":"2027-03-27","end":"2027-05-01"},
-      {"id":"ed335","titleId":"ti27","code":"SEM 2027-04","number":"4","name":"Online marketing diensten 2027-04","date":"2027-04-01","weekday":"Donderdag","status":"Actief","closing":"2027-03-11"},
       {"id":"ed283","titleId":"ti21","code":"SWZ 2027-03","number":"3","name":"SWZ|Maritime 2027-03","date":"2027-04-02","weekday":"Vrijdag","status":"Actief","closing":"2027-03-19","theme":"Marine fuels"},
       {"id":"ed188","titleId":"ti14","code":"ELD 2027-02","number":"2","name":"Elektro-Data 2027-02","date":"2027-04-05","weekday":"Maandag","status":"Actief","closing":"2027-03-22","theme":"Testen en meten"},
       {"id":"ed12","titleId":"ti1","code":"VEA 2027-03","number":"3","name":"Vraag&Aanbod 2027-03","date":"2027-04-19","weekday":"Maandag","status":"Gepland","closing":"2027-04-05","theme":"Machinehandel"},
@@ -641,7 +612,6 @@
       {"id":"ed227","titleId":"ti17","code":"KRW 2027-05","number":"5","name":"kunststofenrubber.nl 2027-05","date":"2027-05-01","weekday":"Zaterdag","status":"Gepland","closing":"2027-04-26","end":"2027-05-31"},
       {"id":"ed267","titleId":"ti20","code":"LTO 2027-05","number":"5","name":"lastechniek.nl 2027-05","date":"2027-05-01","weekday":"Zaterdag","status":"Gepland","closing":"2027-04-26","end":"2027-05-31"},
       {"id":"ed302","titleId":"ti22","code":"SWW 2027-05","number":"5","name":"swzmaritime.nl 2027-05","date":"2027-05-01","weekday":"Zaterdag","status":"Gepland","closing":"2027-04-26","end":"2027-05-31"},
-      {"id":"ed336","titleId":"ti27","code":"SEM 2027-05","number":"5","name":"Online marketing diensten 2027-05","date":"2027-05-01","weekday":"Zaterdag","status":"Gepland","closing":"2027-04-10"},
       {"id":"ed284","titleId":"ti21","code":"SWZ 2027-04","number":"4","name":"SWZ|Maritime 2027-04","date":"2027-05-10","weekday":"Maandag","status":"Gepland","closing":"2027-04-26","theme":"Offshore and wind"},
       {"id":"ed211","titleId":"ti16","code":"KRM 2027-03","number":"3","name":"Kunststof&Rubber 2027-03","date":"2027-05-13","weekday":"Donderdag","status":"Gepland","closing":"2027-04-29","theme":"Composieten"},
       {"id":"ed251","titleId":"ti19","code":"LAS 2027-03","number":"3","name":"Lastechniek 2027-03","date":"2027-05-17","weekday":"Maandag","status":"Gepland","closing":"2027-05-03","theme":"Welding Week"},
@@ -655,7 +625,6 @@
       {"id":"ed228","titleId":"ti17","code":"KRW 2027-06","number":"6","name":"kunststofenrubber.nl 2027-06","date":"2027-06-01","weekday":"Dinsdag","status":"Gepland","closing":"2027-05-27","end":"2027-07-01"},
       {"id":"ed268","titleId":"ti20","code":"LTO 2027-06","number":"6","name":"lastechniek.nl 2027-06","date":"2027-06-01","weekday":"Dinsdag","status":"Gepland","closing":"2027-05-27","end":"2027-07-01"},
       {"id":"ed303","titleId":"ti22","code":"SWW 2027-06","number":"6","name":"swzmaritime.nl 2027-06","date":"2027-06-01","weekday":"Dinsdag","status":"Gepland","closing":"2027-05-27","end":"2027-07-01"},
-      {"id":"ed337","titleId":"ti27","code":"SEM 2027-06","number":"6","name":"Online marketing diensten 2027-06","date":"2027-06-01","weekday":"Dinsdag","status":"Gepland","closing":"2027-05-11"},
       {"id":"ed285","titleId":"ti21","code":"SWZ 2027-05","number":"5","name":"SWZ|Maritime 2027-05","date":"2027-06-15","weekday":"Dinsdag","status":"Gepland","closing":"2027-06-01","theme":"Dredging"},
       {"id":"ed189","titleId":"ti14","code":"ELD 2027-03","number":"3","name":"Elektro-Data 2027-03","date":"2027-06-16","weekday":"Woensdag","status":"Gepland","closing":"2027-06-02","theme":"Vermogenselektronica"},
       {"id":"ed14","titleId":"ti1","code":"VEA 2027-05","number":"5","name":"Vraag&Aanbod 2027-05","date":"2027-06-30","weekday":"Woensdag","status":"Gepland","closing":"2027-06-16","theme":"Intern transport"},
@@ -666,7 +635,6 @@
       {"id":"ed229","titleId":"ti17","code":"KRW 2027-07","number":"7","name":"kunststofenrubber.nl 2027-07","date":"2027-07-01","weekday":"Donderdag","status":"Gepland","closing":"2027-06-26","end":"2027-07-31"},
       {"id":"ed269","titleId":"ti20","code":"LTO 2027-07","number":"7","name":"lastechniek.nl 2027-07","date":"2027-07-01","weekday":"Donderdag","status":"Gepland","closing":"2027-06-26","end":"2027-07-31"},
       {"id":"ed304","titleId":"ti22","code":"SWW 2027-07","number":"7","name":"swzmaritime.nl 2027-07","date":"2027-07-01","weekday":"Donderdag","status":"Gepland","closing":"2027-06-26","end":"2027-07-31"},
-      {"id":"ed338","titleId":"ti27","code":"SEM 2027-07","number":"7","name":"Online marketing diensten 2027-07","date":"2027-07-01","weekday":"Donderdag","status":"Gepland","closing":"2027-06-10"},
       {"id":"ed212","titleId":"ti16","code":"KRM 2027-04","number":"4","name":"Kunststof&Rubber 2027-04","date":"2027-07-13","weekday":"Dinsdag","status":"Gepland","closing":"2027-06-29","theme":"Recycling en circulair"},
       {"id":"ed252","titleId":"ti19","code":"LAS 2027-04","number":"4","name":"Lastechniek 2027-04","date":"2027-07-19","weekday":"Maandag","status":"Gepland","closing":"2027-07-05","theme":"Lasrobots"},
       {"id":"ed179","titleId":"ti13","code":"CON 2027-04","number":"4","name":"Constructeur 2027-04","date":"2027-07-20","weekday":"Dinsdag","status":"Gepland","closing":"2027-07-06","theme":"Simulatie"},
@@ -679,7 +647,6 @@
       {"id":"ed230","titleId":"ti17","code":"KRW 2027-08","number":"8","name":"kunststofenrubber.nl 2027-08","date":"2027-08-01","weekday":"Zondag","status":"Gepland","closing":"2027-07-27","end":"2027-08-31"},
       {"id":"ed270","titleId":"ti20","code":"LTO 2027-08","number":"8","name":"lastechniek.nl 2027-08","date":"2027-08-01","weekday":"Zondag","status":"Gepland","closing":"2027-07-27","end":"2027-08-31"},
       {"id":"ed305","titleId":"ti22","code":"SWW 2027-08","number":"8","name":"swzmaritime.nl 2027-08","date":"2027-08-01","weekday":"Zondag","status":"Gepland","closing":"2027-07-27","end":"2027-08-31"},
-      {"id":"ed339","titleId":"ti27","code":"SEM 2027-08","number":"8","name":"Online marketing diensten 2027-08","date":"2027-08-01","weekday":"Zondag","status":"Gepland","closing":"2027-07-11"},
       {"id":"ed15","titleId":"ti1","code":"VEA 2027-06","number":"6","name":"Vraag&Aanbod 2027-06","date":"2027-08-06","weekday":"Vrijdag","status":"Gepland","closing":"2027-07-23","theme":"Plaatbewerking"},
       {"id":"ed190","titleId":"ti14","code":"ELD 2027-04","number":"4","name":"Elektro-Data 2027-04","date":"2027-08-30","weekday":"Maandag","status":"Gepland","closing":"2027-08-16","theme":"LED en verlichting"},
       {"id":"ed287","titleId":"ti21","code":"SWZ 2027-07","number":"7","name":"SWZ|Maritime 2027-07","date":"2027-08-30","weekday":"Maandag","status":"Gepland","closing":"2027-08-16","theme":"Dredging"},
@@ -690,7 +657,6 @@
       {"id":"ed231","titleId":"ti17","code":"KRW 2027-09","number":"9","name":"kunststofenrubber.nl 2027-09","date":"2027-09-01","weekday":"Woensdag","status":"Gepland","closing":"2027-08-27","end":"2027-10-01"},
       {"id":"ed271","titleId":"ti20","code":"LTO 2027-09","number":"9","name":"lastechniek.nl 2027-09","date":"2027-09-01","weekday":"Woensdag","status":"Gepland","closing":"2027-08-27","end":"2027-10-01"},
       {"id":"ed306","titleId":"ti22","code":"SWW 2027-09","number":"9","name":"swzmaritime.nl 2027-09","date":"2027-09-01","weekday":"Woensdag","status":"Gepland","closing":"2027-08-27","end":"2027-10-01"},
-      {"id":"ed340","titleId":"ti27","code":"SEM 2027-09","number":"9","name":"Online marketing diensten 2027-09","date":"2027-09-01","weekday":"Woensdag","status":"Gepland","closing":"2027-08-11"},
       {"id":"ed16","titleId":"ti1","code":"VEA 2027-07","number":"7","name":"Vraag&Aanbod 2027-07","date":"2027-09-13","weekday":"Maandag","status":"Gepland","closing":"2027-08-30","theme":"Constructie"},
       {"id":"ed213","titleId":"ti16","code":"KRM 2027-05","number":"5","name":"Kunststof&Rubber 2027-05","date":"2027-09-13","weekday":"Maandag","status":"Gepland","closing":"2027-08-30","theme":"Rubbertechnologie"},
       {"id":"ed253","titleId":"ti19","code":"LAS 2027-05","number":"5","name":"Lastechniek 2027-05","date":"2027-09-16","weekday":"Donderdag","status":"Gepland","closing":"2027-09-02","theme":"Lasrook en veiligheid"},
@@ -718,14 +684,13 @@
     entities: [
       {"id":"eng","name":"Engineering","short":"Engineering","color":"#5c9e2e"},
       {"id":"ind","name":"Industrie","short":"Industrie","color":"#d0001d"},
-      {"id":"mar","name":"Maritiem","short":"Maritiem","color":"#049bce"},
-      {"id":"oms","name":"Online marketing","short":"Online marketing","color":"#ee7a1c"}
+      {"id":"mar","name":"Maritiem","short":"Maritiem","color":"#049bce"}
     ]
   };
   function iso(d) { var x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); }
   var MR = { db: db, ref: {}, get: {} };
   MR.ref.FUNCTIONS = ["Directeur/eigenaar","Marketing manager/medewerker","Inkoper","Engineer","Constructeur","Bedrijfsleider","Consultant","Elektronica engineer","HSE engineer","Kwaliteitstechnicus","Sales manager","Naval architect/ship designer","Docent","HR Manager"];
-  MR.ref.OPTINS = [{"id":"eol-nb","label":"Engineersonline nieuwsbrief","brand":"eol","kind":"Nieuwsbrief"},{"id":"eng-actie","label":"Actiemailing Engineering","brand":"eol","kind":"Actiemailing"},{"id":"eng-partner","label":"Partnermailing Engineering","brand":"eol","kind":"Partnermailing"},{"id":"va-nb","label":"Vraag&Aanbod nieuwsbrief","brand":"va","kind":"Nieuwsbrief"},{"id":"trading-actie","label":"Actiemailing Trading","brand":"va","kind":"Actiemailing"},{"id":"va-sponsored","label":"V&A sponsored mailing","brand":"va","kind":"Sponsored mailing"},{"id":"trading-partner","label":"Partnermailing Trading","brand":"va","kind":"Partnermailing"},{"id":"kr-nb","label":"Kunststof&Rubber nieuwsbrief","brand":"kr","kind":"Nieuwsbrief"},{"id":"ab-nb","label":"Aandrijven&Besturen nieuwsbrief","brand":"ab","kind":"Nieuwsbrief"},{"id":"safety-nb","label":"Machineveiligheid / Safety Update","brand":"safety","kind":"Nieuwsbrief"},{"id":"swz-nb","label":"SWZ|Maritime newsletter","brand":"swz","kind":"Nieuwsbrief"},{"id":"eld-ezine","label":"Elektro-Data e-zine","brand":"eld","kind":"Nieuwsbrief"},{"id":"vabe-nb","label":"Vraag&Aanbod België nieuwsbrief","brand":"vabe","kind":"Nieuwsbrief"},{"id":"mbm","label":"MYbusinessmedia (adverteerders)","brand":"sem","kind":"Nieuwsbrief"},{"id":"vabe-sponsored","label":"V&A BE sponsored mailing","brand":"vabe","kind":"Sponsored mailing"},{"id":"mar-partner","label":"Partnermailing SWZMaritime","brand":"swz","kind":"Partnermailing"}];
+  MR.ref.OPTINS = [{"id":"eol-nb","label":"Engineersonline nieuwsbrief","brand":"eol","kind":"Nieuwsbrief"},{"id":"eng-actie","label":"Actiemailing Engineering","brand":"eol","kind":"Actiemailing"},{"id":"eng-partner","label":"Partnermailing Engineering","brand":"eol","kind":"Partnermailing"},{"id":"va-nb","label":"Vraag&Aanbod nieuwsbrief","brand":"va","kind":"Nieuwsbrief"},{"id":"trading-actie","label":"Actiemailing Trading","brand":"va","kind":"Actiemailing"},{"id":"va-sponsored","label":"V&A sponsored mailing","brand":"va","kind":"Sponsored mailing"},{"id":"trading-partner","label":"Partnermailing Trading","brand":"va","kind":"Partnermailing"},{"id":"kr-nb","label":"Kunststof&Rubber nieuwsbrief","brand":"kr","kind":"Nieuwsbrief"},{"id":"ab-nb","label":"Aandrijven&Besturen nieuwsbrief","brand":"ab","kind":"Nieuwsbrief"},{"id":"safety-nb","label":"Machineveiligheid / Safety Update","brand":"safety","kind":"Nieuwsbrief"},{"id":"swz-nb","label":"SWZ|Maritime newsletter","brand":"swz","kind":"Nieuwsbrief"},{"id":"eld-ezine","label":"Elektro-Data e-zine","brand":"eld","kind":"Nieuwsbrief"},{"id":"vabe-nb","label":"Vraag&Aanbod België nieuwsbrief","brand":"vabe","kind":"Nieuwsbrief"},{"id":"mbm","label":"MYbusinessmedia (adverteerders)","brand":null,"kind":"Nieuwsbrief"},{"id":"vabe-sponsored","label":"V&A BE sponsored mailing","brand":"vabe","kind":"Sponsored mailing"},{"id":"mar-partner","label":"Partnermailing SWZMaritime","brand":"swz","kind":"Partnermailing"}];
   MR.ref.FEATURED_NEWS = {"subject":"Schaeffler en Wandelbots werken samen aan robotautomatisering | Werkgevers en vakbonden verdeeld bij cao-overleg Metalektro","at":"2026-10-22"};
   MR.get.titleByCode = function (code) { return db.titles.filter(function (t) { return t.code === code; })[0]; };
   MR.titleEditions = function (titleId) { return db.editions.filter(function (e) { return e.titleId === titleId; }).sort(function (a, b) { return a.date.localeCompare(b.date); }); };
