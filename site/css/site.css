@@ -703,7 +703,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .photo-fig img { width: 100%; height: auto; display: block; }
 .photo-fig figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 18px 18px; }
 .photo-fig figcaption b { color: var(--ink); font-family: var(--font-head); margin-right: 6px; }
-.photo-fig.place img { aspect-ratio: 4 / 3; object-fit: cover; max-height: 380px; }
 .team-photo { margin: 0 0 14px; }
 .jobs-photo { margin: -4px 0 16px; border-radius: 14px; }
 .jobs-photo img { aspect-ratio: 16 / 7; object-fit: cover; }
