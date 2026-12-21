@@ -210,13 +210,24 @@
     observe();
   }
 
-  // Eén groot beeld per kaart. De volledige cover is ook in het titelvenster te bekijken.
+  // Combineer de website met de omslag of de bijbehorende nieuwsbrief.
   function tcardVisual(b) {
     var cover = IMG.cover[b.id], screen = IMG.screen[b.id];
-    if (!cover && !screen) return '';
-    var src = cover || 'screens/' + screen + '.webp';
-    return '<div class="tvis" style="--bgc:' + tint(b.color, 0.12) + '">' +
-      imgTag(src, cover ? 'Omslag van ' + b.name : 'Homepage van ' + siteOf(b), cover ? 'tv-print' : 'tv-web') + '</div>';
+    var publication = cover ? imgTag(cover, 'Omslag van ' + b.name, 'tv-print') : '';
+    if (screen && !cover) {
+      var code = { eol: 'EON', vabe: 'VRN', safety: 'SFN' }[b.id];
+      var newsletter = code && titleByCode(code);
+      if (newsletter) {
+        publication = '<div class="tv-news">' + icon('mail') +
+          '<strong>' + esc(newsletter.name) + '</strong><span>' +
+          esc(b.id === 'safety' ? 'Maandelijks' : b.nbFreq) + '</span></div>';
+      }
+    }
+    if (!publication && !screen) return '';
+    var visual = screen && publication
+      ? '<div class="tv-pair">' + laptop(b.id, true) + publication + '</div>'
+      : publication || imgTag('screens/' + screen + '.webp', 'Homepage van ' + siteOf(b), 'tv-web');
+    return '<div class="tvis" style="--bgc:' + tint(b.color, 0.12) + '">' + visual + '</div>';
   }
   // Beeld in het titelvenster: website op laptop en telefoon, plus extra foto's waar die er zijn.
   function dlgMedia(b) {

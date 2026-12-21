@@ -623,9 +623,16 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 
 /* titelkaart: beeldstrook */
 .tvis { height: 224px; margin: -20px -20px 0; background: var(--bgc, #eef2f7); overflow: hidden; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: start; padding: 18px 12px 0; }
-.tvis img { display: block; height: auto; box-shadow: 0 6px 18px rgba(10,22,38,.22); }
+.tvis > img, .tv-pair > img { display: block; height: auto; box-shadow: 0 6px 18px rgba(10,22,38,.22); }
 .tv-print { width: min(100%, 202px); border-radius: 2px; }
 .tv-web { width: min(100%, 320px); border-radius: 6px; align-self: center; margin-bottom: 18px; }
+.tv-pair { position: relative; width: min(100%, 326px); height: 194px; }
+.tv-pair .dev-laptop { position: absolute; width: 75%; left: 5%; top: 6px; }
+.tv-pair > .tv-print, .tv-news { position: absolute; right: 1%; bottom: 4px; width: min(40%, 122px); }
+.tv-news { min-width: min(118px, 52%); display: grid; gap: 8px; padding: 12px 9px; background: #fff; color: var(--navy); border-top: 5px solid var(--c); border-radius: 5px; box-shadow: var(--shadow); overflow-wrap: anywhere; }
+.tv-news svg { width: 25px; height: 25px; color: var(--c); }
+.tv-news strong { font: 700 13px/1.2 var(--font-sans); }
+.tv-news span { color: var(--muted); font-size: 12px; line-height: 1.25; }
 .cover-detail summary { cursor: pointer; color: var(--navy); font-weight: 600; }
 .cover-detail img { display: block; max-width: 100%; height: auto; margin: 14px auto 0; }
 .mchoices { display: grid; gap: 4px; }
