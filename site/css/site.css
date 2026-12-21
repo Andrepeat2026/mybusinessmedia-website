@@ -239,7 +239,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tcard .more { font: 600 13.5px/1 var(--font-head); color: var(--navy); display: inline-flex; gap: 6px; align-items: center; align-self: flex-start; min-height: 32px; }
 .tcard .more::after, .news .go::after { content: ''; position: absolute; inset: 0; }
 .tcard .more svg { width: 16px; height: 16px; }
-.tcard.oms { background: linear-gradient(160deg, #fff, var(--orange-soft)); }
 
 /* ---------- dialogen ---------- */
 dialog.dlg {
@@ -432,17 +431,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (max-width: 900px) { .abo-wrap { grid-template-columns: minmax(0, 1fr); } .abo-show { position: static; } .abo-show .big-cover { width: 180px; } }
 @media (max-width: 420px) { .kinds { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- online marketing ---------- */
-.svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; }
-.svc { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 10px; align-content: start; }
-.svc .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--orange-soft); color: var(--orange-ink); display: grid; place-items: center; }
-.svc .ico svg { width: 22px; height: 22px; }
-.svc h3 { margin: 0; font-size: 18px; }
-.svc p { margin: 0; font-size: 15px; color: var(--muted); }
-.svc .viz { height: 56px; border-radius: 10px; background: var(--bg); position: relative; overflow: hidden; }
-.om-cta { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(20px, 4vw, 48px); background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: clamp(20px, 4vw, 40px); box-shadow: var(--shadow); }
-@media (max-width: 860px) { .om-cta { grid-template-columns: minmax(0, 1fr); } }
-
 /* ---------- events ---------- */
 .safety { background: #111827; color: #e5e7eb; position: relative; overflow: hidden; }
 .safety::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(227, 160, 8, .07) 0 22px, transparent 22px 44px); pointer-events: none; }
@@ -634,19 +622,17 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .dev-phone.sm .scr::before { height: 5px; top: 4px; }
 
 /* titelkaart: beeldstrook */
-.tvis { position: relative; height: 172px; margin: -20px -20px 0; background: var(--bgc, #eef2f7); overflow: hidden; border-bottom: 1px solid var(--line); }
-.tvis .tv-laptop { position: absolute; right: 6%; top: 22px; width: 62%; }
-.tvis .tv-laptop.wide { right: auto; left: 8%; width: 74%; }
-.tvis .tv-cover { position: absolute; left: 7%; top: 18px; width: 92px; transform: rotate(-4deg); transition: transform .35s var(--ease); }
-.tvis .tv-cover.solo { left: 50%; width: 104px; top: 16px; transform: translateX(-50%) rotate(-3deg); }
-.tvis .tv-cover.tablet { left: auto; right: 6%; top: 40px; width: 82px; transform: rotate(4deg); }
-.tvis .tv-cover.tablet .cover-real { aspect-ratio: 386 / 541; }
-.tvis .tv-phone { position: absolute; right: 7%; top: 44px; width: 56px; }
-.tvis .tv-photo { position: absolute; inset: 0; }
-.tvis .tv-photo img { width: 100%; height: 100%; object-fit: cover; }
-.tvis .tv-chip { position: absolute; left: 12px; bottom: 12px; background: rgba(10, 22, 38, .82); color: #fff; font: 500 11px/1 var(--font-mono); padding: 7px 9px; border-radius: 8px; }
-.tcard:hover .tv-cover { transform: rotate(0deg) translateY(-4px); }
-.tcard:hover .tv-cover.solo { transform: translateX(-50%) rotate(0deg) translateY(-4px); }
+.tvis { height: 224px; margin: -20px -20px 0; background: var(--bgc, #eef2f7); overflow: hidden; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: start; padding: 18px 12px 0; }
+.tvis > img, .tv-pair > img { display: block; height: auto; box-shadow: 0 6px 18px rgba(10,22,38,.22); }
+.tv-print { width: min(100%, 202px); border-radius: 2px; }
+.tv-web { width: min(100%, 320px); border-radius: 6px; align-self: center; margin-bottom: 18px; }
+.tv-pair { position: relative; width: min(100%, 326px); height: 194px; }
+.tv-pair .dev-laptop { position: absolute; width: 75%; left: 5%; top: 6px; }
+.tv-pair > .tv-print, .tv-news { position: absolute; right: 1%; bottom: 4px; width: min(40%, 122px); }
+.tv-pair > .tv-news { border: 3px solid #162334; border-radius: 6px; background: white; }
+.cover-detail summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+.cover-detail img { display: block; max-width: 100%; height: auto; margin: 14px auto 0; }
+.mchoices { display: grid; gap: 4px; }
 .tcard::before { z-index: 2; }
 
 /* titelvenster */
@@ -669,8 +655,14 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .shot-annot { margin: 0; display: grid; gap: 8px; }
 .shot-annot .dev-laptop { padding: 0 6%; }
 .shot-annot figcaption { font: 500 11.5px/1.4 var(--font-mono); color: var(--muted); text-align: center; }
-.shot-annot.tablet .tab-img { position: relative; width: min(300px, 80%); margin: 0 auto; }
-.shot-annot.tablet .tab-img img { width: 100%; display: block; }
+.eol-preview { position: relative; overflow: hidden; width: min(100%, 440px); margin: auto; padding: 16px; background: #fff; color: #18375f; border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 12px; }
+.eol-example { position: relative; overflow: hidden; }
+.eol-example img { display: block; width: 100%; height: auto; }
+.eol-example .hot { left: 4.7%; top: 15%; width: 90.6%; height: 8.3%; }
+.eol-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr)); gap: 8px; }
+.eol-slot { display: grid; place-items: center; padding: 12px 4px; font-size: 14px; font-weight: 600; background: #f1f5f8; border: 2px solid transparent; border-radius: 6px; }
+.eol-columns .eol-slot { min-height: 84px; }
+.eol-slot.on { background: #fff1df; border-color: var(--orange); }
 .hot { position: absolute; border: 2px solid var(--orange); border-radius: 4px; background: rgba(238, 122, 28, .16); opacity: 0; transform: scale(.98); transition: opacity .3s, transform .3s var(--ease); pointer-events: none; display: grid; place-items: start; z-index: 2; }
 .hot b { background: var(--orange); color: #fff; font: 600 10.5px/1 var(--font-mono); padding: 4px 6px; border-radius: 0 0 4px 0; white-space: nowrap; }
 .hot.on { opacity: 1; transform: none; box-shadow: 0 0 0 9999px rgba(10, 22, 38, .3); }
@@ -703,7 +695,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .photo-fig img { width: 100%; height: auto; display: block; }
 .photo-fig figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 18px 18px; }
 .photo-fig figcaption b { color: var(--ink); font-family: var(--font-head); margin-right: 6px; }
-.photo-fig.place img { aspect-ratio: 4 / 3; object-fit: cover; max-height: 380px; }
 .team-photo { margin: 0 0 14px; }
 .jobs-photo { margin: -4px 0 16px; border-radius: 14px; }
 .jobs-photo img { aspect-ratio: 16 / 7; object-fit: cover; }
@@ -712,13 +703,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ev-photos img:first-child { grid-row: 1 / span 2; }
 .ev-photos img:nth-child(2) { object-position: 50% 30%; }
 .webinar-banner { width: 100%; max-width: 420px; height: auto; border-radius: 8px; margin-bottom: 14px; display: block; }
-.case { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: var(--paper); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow); }
-.case-img { margin: 0; min-height: 260px; }
-.case-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.case-body { padding: clamp(20px, 3.5vw, 36px); }
-.case-body p { color: var(--muted); }
-@media (max-width: 860px) { .case { grid-template-columns: minmax(0, 1fr); } .case-img { min-height: 0; aspect-ratio: 16 / 9; } }
-@media (max-width: 480px) { .tvis { height: 150px; } .tvis .tv-cover { width: 80px; } .tvis .tv-cover.solo { width: 92px; } .ev-photos { height: 220px; } }
+@media (max-width: 480px) { .ev-photos { height: 220px; } }
 
 .ev-card { align-self: start; }
 @media (min-width: 561px) {

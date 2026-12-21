@@ -14,7 +14,7 @@
   function timeNl(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }); }
 
   var LABEL = { adverteren: 'Offerte-aanvraag', mediakit: 'Mediakit 2027', abonnement: 'Abonnement', proefabonnement: 'Proefabonnement', event: 'Eventregistratie',
-    nieuwsbrief: 'Nieuwsbriefaanmelding', contact: 'Contactformulier', vacature: 'Open sollicitatie', 'online-marketing': 'Adviesgesprek online marketing', chat: 'Websitechat' };
+    nieuwsbrief: 'Nieuwsbriefaanmelding', contact: 'Contactformulier', vacature: 'Open sollicitatie', chat: 'Websitechat' };
   function labelOf(item) { return LABEL[item.form] || LABEL[item.type] || LABEL.contact; }
 
   // ---------- versturen ----------
