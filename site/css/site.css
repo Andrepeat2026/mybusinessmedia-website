@@ -548,6 +548,8 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .site-footer a:hover { color: #fff; }
 .foot-logo img { height: 24px; width: auto; margin-bottom: 14px; }
 .foot-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .08); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 500 12px/1.5 var(--font-mono); }
+.foot-bottom { justify-content: flex-start; column-gap: 32px; }
+.foot-bottom a { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .foot-grid { grid-template-columns: minmax(0, 1fr); } }
 
