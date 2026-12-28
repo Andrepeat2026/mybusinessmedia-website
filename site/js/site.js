@@ -36,7 +36,11 @@
   function brandTitles(bid) { return titles.filter(function (t) { return t.brandId === bid; }); }
   function entityName(id) { var e = DB && DB.entities.filter(function (x) { return x.id === id; })[0]; return e ? e.name : ''; }
   function upcoming(tid, n) { return (DB ? DB.editions : []).filter(function (e) { return e.titleId === tid && (e.end || e.date) >= todayIso && (!e.closing || e.closing >= todayIso); }).sort(function (a, b) { return a.date.localeCompare(b.date); }).slice(0, n || 99); }
-  function nextPrint(bid) { var t = brandTitles(bid).filter(function (x) { return x.kind === 'Print'; })[0]; return t ? upcoming(t.id, 1)[0] : null; }
+  // Lezers zien ook nummers waarvan de advertentiedeadline al verstreken is.
+  function publications(id){
+    return DB.editions.filter(e=>e.titleId===id && e.date>=todayIso).sort((a,b)=>a.date.localeCompare(b.date));
+  }
+  function nextPrint(bid) { var t = brandTitles(bid).filter(function (x) { return x.kind === 'Print'; })[0]; return t ? publications(t.id)[0] : null; }
 
   // Publieke cijfers per titel (mybusinessmedia.nl). Waarden komen uit MR.db.brands, maar alleen deze velden worden getoond.
   var STATS = {va:['circulation','reach','nbSubs'],vabe:['nbSubs'],eol:['nbSubs'],ab:['circulation','nbSubs'],con:['circulation'],eld:['nbSubs'],kr:['circulation','reach','nbSubs'],las:['circulation','reach'],swz:['reach','nbSubs'],safety:[],wl:[]};
@@ -135,9 +139,9 @@
   }
   function coverCss(b, opt) {
     opt = opt || {};
-    var ed =opt.edition || (b.id !== 'sem' ? nextPrint(b.id) : null);
-    var label = ed ? ed.code.split(' ').pop() : (b.id === 'sem' ? 'diensten' : b.site.split('/')[0]);
-    var theme = opt.theme || (ed && ed.theme) || (b.id === 'safety' ? 'Machineveiligheid' : b.id === 'sem' ? 'Online gevonden worden' : b.short);
+    var ed =opt.edition || (nextPrint(b.id));
+    var label = ed ? ed.code.split(' ').pop() : (b.site.split('/')[0]);
+    var theme = opt.theme || (ed && ed.theme) || (b.id === 'safety' ? 'Machineveiligheid' : b.short);
     var sub = b.id === 'va' ? 'Midden in de maak' : b.tagline;
     var fs = Math.min(12.5, 86 / (0.66 * b.name.length));
     return '<div class="cover" style="' + cv(b.color) + ';--bgc:' + tint(b.color, 0.09) + '"><div class="mast"><b style="font-size:' + fs.toFixed(2) + 'cqw">' + esc(b.name) + '</b><small><span>' + esc(label) + '</span><span>' + esc(b.lang === 'EN' ? 'EN' : 'NL') + '</span></small></div>' +
@@ -259,7 +263,7 @@
     const id=b.id, name=esc(b.name), ts=brandTitles(id), print=ts.find(t=>t.kind==='Print');
     const nb=ts.find(t=>NB_OPTIN[t.code]), slug=media[id][0];
     const stories=articles(id,3);
-    const editions=print ? DB.editions.filter(e=>e.titleId===print.id && e.date>=todayIso).sort((a,b)=>a.date.localeCompare(b.date)) : [];
+    const editions=print ? publications(print.id) : [];
     const actions=ts.filter(t=>['Print','Website','Nieuwsbrief'].includes(t.kind) && cfgProducts(t).length)
       .map(t=>`<a class="btn navy" href="/campagne-samenstellen/?kanaal=${t.id}">${t.kind} plannen</a>`).join('');
     const reader=`${id==='swz'?'<p>Als abonnee kun je terugbladeren in het digitale archief vanaf 1919.</p>':''}<div class="actions">${siteLink(b)}
@@ -274,7 +278,7 @@
       <a href="/contact/?titel=${slug}">Persoonlijk advies →</a></div>`;
     $('#detail').innerHTML=`<div class="wrap"><a href="/merken/">← Alle vakmedia</a>
       <nav class="audiences" aria-label="Kies je rol"><a aria-current="${!ad}" href="${urlFor(id)}">Voor lezers</a><a aria-current="${ad}" href="${urlFor(id,true)}">Voor adverteerders</a></nav>
-      <div class="spread" style="${cv(b.color)}"><div><h1>${name}</h1><p class="lead">${media[id][1]}</p>${ad?advertiser:reader}</div>${tcardVisual(b)}</div>
+      <div class="spread" style="${cv(b.color)}"><div><h1>${name}</h1><p class="lead">${ad?'Bekijk de doelgroep en plan je plaatsing in '+name+'.':media[id][1]}</p>${ad?advertiser:reader}</div>${tcardVisual(b)}</div>
       ${!ad&&stories?'<h2>Lees verder bij '+name+'</h2><div class="stories">'+stories+'</div>':''}
       ${editions.length?'<h2>Komende edities</h2>'+editions.map(e=>'<p class="issue"><b>'+esc(dateNl(e.date,true))+'</b> '+esc(e.theme||name)+(ad&&e.closing?' · Sluit '+esc(dateNl(e.closing,true))+(e.materials?' · Aanleveren '+esc(dateNl(e.materials,true)):''):'')+'</p>').join(''):''}
       ${!ad?'<a href="/contact/?redactie=1&titel='+slug+'">Stuur een tip naar de redactie →</a>':''}</div>`;
@@ -299,9 +303,38 @@
     for(const section of $$('#main > section')) section.hidden=section!==active && !(section.id==='homeContent'&&id==='top');
     if(isDetail) detail(b,id==='adverteren');
     if(id==='top') front();
-    if(id==='adverteren') $('#adBrands').innerHTML=brands.map(b=>'<a href="'+urlFor(b.id,true)+'">'+esc(b.name)+'</a>').join('');
+    if(id==='titels') renderFilters();
+    if(id==='mediakit') renderMediakitBrands();
+    if(id==='nieuwsbrief') renderNbOpts();
+    if(id==='events') renderEvent();
+    if(id==='abonneren'){ renderAboTitles(); renderAbo(); }
+    if(id==='adverteren' && !isDetail){ renderFormats(); renderRail(); }
+    if(id==='configurator'){ renderMatrix(); renderLines(); renderSummary(); bindConfigurator(); }
+    if(id==='adverteren' && !isDetail) {
+      const area=$('#adBrands');
+      const picker=$('#adTopic');
+      const audiences={
+        'Directie en inkoop':['va','vabe','kr','eol','wl'],
+        'Engineers en ontwerpers':['eol','ab','con','eld','kr','swz'],
+        'Productie en onderhoud':['va','vabe','las','ab','safety'],
+        'Maritieme professionals':['swz']
+      };
+      for(const name of Object.keys(audiences)) picker.add(new Option(name,name));
+      function advise(){
+        const list=audiences[picker.value];
+        area.innerHTML=brands.filter(b=>!list||list.includes(b.id)).map(b=>'<a href="'+urlFor(b.id,true)+'">'+esc(b.name)+'</a>').join('');
+      }
+      picker.addEventListener('change',advise);
+      advise();
+    }
     if(id==='service') $('#serviceLinks').innerHTML=brands.filter(b=>IMG.cover[b.id]).map(siteLink).join('');
-    if(id==='nieuws') $('#newsGrid').innerHTML=articles(null,12);
+    if(id==='nieuws'){
+      const filters=$('#articleFilter');
+      for(const b of brands) if(articles(b.id,1)) filters.add(new Option(b.name,b.id));
+      const update=()=>$('#newsGrid').innerHTML=articles(filters.value,12);
+      filters.addEventListener('change',update);
+      update();
+    }
     if(id==='configurator'){
       const t=title(params.get('kanaal'));
       if(t && CFG_KINDS.some(k=>k[0]===t.kind)) addLine(t.id,true);
@@ -324,11 +357,12 @@
         const h=document.createElement('h1'); h.textContent=head.textContent; head.replaceWith(h);
       }
       document.title=(isDetail?(id==='adverteren'?'Adverteren bij ':'')+b.name:head.textContent)+' · MYbusinessmedia';
-      if(isDetail) $('meta[name=description]').content=media[b.id][1];
+      const intro=$('.lead',active)||$('p',active);
+      if(intro) $('meta[name=description]').content=intro.textContent.trim().slice(0,170);
     }
     for(const a of $$('a[href^="#"]')) a.setAttribute('href',route(a.hash.slice(1)));
     const legacy=location.hash.slice(1);
-    if(legacy in paths && legacy!==id) location.replace(route(legacy));
+    if(Object.hasOwn(paths,legacy) && legacy!==id) location.replace(route(legacy));
     else if(legacy==='werken-bij') document.getElementById(legacy).scrollIntoView();
   }
 
@@ -490,7 +524,7 @@
   function setAbo(code, kind) { abo.code = code; if (kind) abo.kind = kind; $$('[data-abo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.abo === code)); }); renderAbo(); }
   function renderAbo() {
     if (!DB) return;
-    var t = titleByCode(abo.code), b = brand(t.brandId), next = upcoming(t.id, 1)[0];
+    var t = titleByCode(abo.code), b = brand(t.brandId), next = publications(t.id)[0];
     var kinds = ABO_KINDS.filter(function (k) { return product(t.code + k[0]); });
     if (!kinds.some(function (k) { return k[0] === abo.kind; })) abo.kind = kinds[0][0];
     $('#aboKinds').innerHTML = kinds.map(function (k) {
@@ -608,7 +642,7 @@
         summary: L.length + (L.length === 1 ? ' regel' : ' regels') + ', ' + money(total) };
     },
     abonnement: function (f, v) {
-      var t = titleByCode(abo.code), p = product(t.code + abo.kind), next = upcoming(t.id, 1)[0];
+      var t = titleByCode(abo.code), p = product(t.code + abo.kind), next = publications(t.id)[0];
       return { form: abo.kind === 'PRFABO' ? 'proefabonnement' : 'abonnement', brand: t.brandId, titleCode: t.code, name: (v.first + ' ' + v.last).trim(),
         message: p.name + (next ? ', start bij ' + next.code : '') + '.',
         fields: { first: v.first, last: v.last, productId: p.id, productCode: p.code, productName: p.name, aboKind: p.aboKind, price: p.price, interval: p.interval, startEdition: next ? next.code : null, startEditionId: next ? next.id : null, street: v.street, zip: v.zip, city: v.city, country: v.country, function: v['function'], school: v.school || null, kivi: v.kivi || null },
@@ -726,16 +760,17 @@
       var rows = ['VEA', 'AEB', 'SWZ'].map(function (c) { var tt = titleByCode(c); var e = tt && upcoming(tt.id, 1)[0]; return e ? '<b>' + esc(tt.name) + '</b> ' + esc(e.code) + (e.theme ? ' (' + esc(e.theme) + ')' : '') + ': sluiting ' + esc(dateNl(e.closing)) + ', verschijnt ' + esc(dateNl(e.date)) : ''; }).filter(Boolean);
       return { html: 'De eerstvolgende sluitingsdata, rechtstreeks uit de editieplanning:<br>' + rows.join('<br>') + '<br>Alle edities zie je in de ' + link('#configurator', 'campagneconfigurator') + '.' };
     }
+    if (/vakmedia|vakgebied|vakblad kiezen/.test(t)) return {html:'Kies je onderwerpen in de <a href="/merken/">vakmediagids</a>. Je ziet meteen welke titels bij je passen.'};
+    if (/nieuwsbrief|e-zine|newsletter|inbox/.test(t)) return {html:'Bekijk de <a href="/nieuwsbrieven/">gratis nieuwsbrieven</a>. In deze testomgeving wordt je keuze niet verstuurd.'};
     if (/proef|gratis/.test(t)) { var vt = titleByCode('VEA'); return { html: esc(vt ? vt.trial : 'Met een proefabonnement ontvang je drie edities gratis.') + ' Kies je vakblad bij ' + link('#abonneren', 'Abonneren') + '.' }; }
     if (/abonn|opzeg|adres|verhuis|bezorg|student|kivi/.test(t)) { var vj = product('VEAJRBIN'); return { html: 'Je kiest uit een jaarabonnement' + (vj ? ' (Vraag&amp;Aanbod bijvoorbeeld ' + money(vj.price) + ' per jaar)' : '') + ', een gratis proef, een studentenabonnement of KIVI-ledenkorting, zie ' + link('#abonneren', 'Abonneren') + '. Voor wijzigingen of opzeggen helpt klantenservice je: 0570 - 50 43 25. Zal ik je vraag doorzetten?' }; }
     if (/prijs|kost|tarief|advert|banner|pagina|campagne|offerte/.test(t)) {
       var a = product('VEA | 1/2-L'), b = product('EOW | LEADERBOARD'), c = product('EON | FULLBANNER');
-      return { html: 'Een paar voorbeelden uit de voorbeeldtarieven (excl. btw): ' + (a ? '1/2 pagina liggend in Vraag&amp;Aanbod ' + money(a.price) : '') + (b ? ', leaderboard op engineersonline.nl ' + money(b.price) + ' per maand' : '') + (c ? ', full banner in de Engineersonline-nieuwsbrief ' + money(c.price) : '') + '. In de ' + link('#configurator', 'campagneconfigurator') + ' stel je zelf je campagne samen en vraag je direct een offerte aan.' };
+      return { html: 'Enkele voorbeeldtarieven (excl. btw): ' + (a ? '1/2 pagina liggend in Vraag&amp;Aanbod ' + money(a.price) : '') + (b ? ', leaderboard op engineersonline.nl ' + money(b.price) + ' per maand' : '') + (c ? ', full banner in de Engineersonline-nieuwsbrief ' + money(c.price) : '') + '. In de ' + link('#configurator', 'campagneconfigurator') + ' stel je zelf je campagne samen en vraag je direct een offerte aan.' };
     }
-    if (/mediakit|media kit|brochure|tarievenkaart/.test(t)) return { html: 'De mediakit 2027 met alle titels, edities, thema\'s en tarieven vraag je ' + link('#mediakit', 'hier aan') + '. Hij komt direct bij onze accountmanagers binnen.' };
-    if (/nieuwsbrief|e-zine|newsletter|inbox/.test(t)) return { html: 'We hebben nieuwsbrieven per vakgebied, van Vraag&amp;Aanbod tot de SWZ Newsletter. Kies ze ' + link('#nieuwsbrief', 'hier') + '; je aanmelding staat direct als opt-in in onze Core.' };
-    if (/safety|event|webinar|machineveilig|congres/.test(t)) { var ev = DB && DB.events.filter(function (e) { return e.id === 'ev1'; })[0]; return { html: 'Het SAFETY Event 2027 is op ' + (ev ? esc(d(ev.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })) : '2027') + '. Daarvoor is er een gratis SAFETY-webinar op 11 en 12 november. Aanmelden kan ' + link('#events', 'hier') + '.' }; }
-    if (/oplage|bereik|lezers|pageview|hoeveel|doelgroep/.test(t)) return { html: 'Samen bereiken onze titels meer dan 200.000 vakprofessionals en mkb\'ers. Vraag&amp;Aanbod heeft een oplage van 10.000 en een bereik van 30.000, Engineersonline trekt 65.000 pageviews per maand en de nieuwsbrief gaat naar 20.000 engineers. Per titel zie je de cijfers bij ' + link('#titels', 'Titels') + '.' };
+    if (/mediakit|media kit|brochure|tarievenkaart/.test(t)) return { html: 'De mediakit 2027 met alle titels, edities, thema\'s en tarieven vraag je ' + link('#mediakit', 'hier aan') + '. Het formulier staat in testmodus.' };
+    if (/safety|event|webinar|machineveilig|congres/.test(t)) { var ev = DB && DB.events.filter(function (e) { return e.id === 'ev1'; })[0]; return { html: 'Het SAFETY Event 2027 is op ' + (ev ? esc(d(ev.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })) : '2027') + '. Bekijk het voorbeeldprogramma ' + link('#events', 'hier') + '.' }; }
+    if (/oplage|bereik|lezers|pageview|hoeveel|doelgroep/.test(t)) return { html: 'Samen bereiken onze titels meer dan 200.000 vakprofessionals en mkb\'ers. Vraag&amp;Aanbod heeft een oplage van 10.000 en een bereik van 30.000, Engineersonline trekt 65.000 pageviews per maand en de nieuwsbrief gaat naar 20.000 engineers. Per titel zie je de cijfers bij ' + link('#adverteren', 'Adverteren') + '.' };
 
     if (/vacature|werken|solliciteer|baan/.test(t)) return { html: 'Leuk dat je interesse hebt! Stuur een ' + link('#werken-bij', 'open sollicitatie') + '.' };
     if (/^(hoi|hallo|hey|goedemorgen|goedemiddag|dag)\b/.test(t)) return { html: 'Hoi! Vraag me gerust iets over adverteren, deadlines, abonnementen of het SAFETY Event.' };
@@ -748,11 +783,8 @@
   function init() {
     bindChrome();
     if(location.pathname==='/'){renderHero(); countUp();}
-    renderFilters();
-    renderFormats(); renderMediakitBrands();
-    renderMatrix(); renderLines(); renderSummary(); bindConfigurator();
-    renderAboTitles(); renderAbo();
-    renderEvent(); renderRail(); renderNbOpts(); renderFooter(); showPage();
+    renderFooter();
+    showPage();
     $$('.sec-head, .svc, .person, .crow, .lnode, .fact').forEach(function (e) { e.classList.add('rv'); });
     observe();
     if(location.pathname==='/') heroStream();
