@@ -1,6 +1,69 @@
 {
   "cleanUrls": false,
   "headers": [
-    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
-  ]
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/merken/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/adverteren/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/abonneren/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/evenementen/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/nieuws/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/nieuwsbrieven/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mediabrochures/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/campagne-samenstellen/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/klantenservice/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/over-ons/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/merken/:titel(vraag-en-aanbod|vraag-en-aanbod-belgie|engineersonline|aandrijven-en-besturen|constructeur|elektro-data|kunststof-en-rubber|lastechniek|swz-maritime|safety|wie-levert)/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/adverteren/:titel(vraag-en-aanbod|vraag-en-aanbod-belgie|engineersonline|aandrijven-en-besturen|constructeur|elektro-data|kunststof-en-rubber|lastechniek|swz-maritime|safety|wie-levert)/",
+      "destination": "/index.html"
+    }
+  ],
+  "trailingSlash": true
 }

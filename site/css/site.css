@@ -271,7 +271,6 @@ dialog.dlg[open] { animation: dlgIn .3s var(--ease); }
 .price-list li span:last-child { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
 @media (max-width: 680px) { .dlg-cols { grid-template-columns: minmax(0, 1fr); } .dlg-head { grid-template-columns: minmax(0, 1fr); } .dlg-head .mini-cover { display: none; } }
 
-
 /* ---------- adverteren ---------- */
 .adv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
 @media (max-width: 960px) { .adv-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -732,3 +731,67 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .dlg-head { padding-right: clamp(60px, 7vw, 76px); }
 .fmt-list .src-note { grid-column: 1 / -1; }
 @media (max-width: 480px) { .stage-chip:nth-of-type(n+2) { display: none; } }
+
+/* Gescheiden routes voor vakmedia en campagnes */
+#main{padding-top:var(--header-h)}
+.testNote{background:#fff1df;color:#59320c;padding:6px 15px;text-align:center;font-size:14px}
+.serviceLink{color:white;font-weight:600;font-size:15px}
+.hero{padding:clamp(32px,5vw,68px) 0}
+.hero h1{font-size:clamp(36px,4.35vw,64px);line-height:1.09}
+.hero .lead{font-size:clamp(17px,1.4vw,21px)}
+.hero-reach{margin-top:24px}
+.section{padding:clamp(32px,5vw,72px) 0}
+.section h1,#homeContent h2{font-size:clamp(27px,3vw,44px);line-height:1.16;overflow-wrap:anywhere}
+#main .nb-box h1,#main .safety h1{color:white}
+#main .adv-grid{display:block}
+#main .mk-card{max-width:780px;margin:auto}
+#main .config,#main .nb-box{margin-top:0}
+#main .actions,.brandStrip,.audiences{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:24px 0}
+.actions a:not(.btn),.routes a,.between a,#detail a:not(.btn){color:#174678;font-weight:700;text-underline-offset:4px}
+#main .between{justify-content:space-between;margin:48px 0 16px}
+.between h2{margin:0}
+.routes,.spread,.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:36px 0}
+.routes>div{background:#f1f5fa;padding:clamp(22px,3vw,40px);border-radius:16px;border-top:4px solid #18375f}
+.routes>div+div{background:#fff5e9;border-color:var(--orange)}
+.routes .kicker{color:#93440e}
+#main .routes h2{font-size:clamp(22px,2vw,30px)}
+#main .routes .actions{margin-bottom:0}
+.brandStrip{gap:10px}
+.brandStrip a,.audiences a{background:#f1f5fa;text-decoration:none;padding:10px 16px;border-radius:6px;font-weight:700;color:var(--navy);border-left:4px solid var(--brand,#18375f)}
+.brandStrip a:hover,#detail .audiences a[aria-current=true]{background:var(--navy);color:white}
+.stories{grid-template-columns:repeat(3,minmax(0,1fr))}
+.story img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.story small{display:block;margin:14px 0 6px;font-weight:bold;color:#93440e}
+.story a{text-decoration:none}
+.story a:hover h3{text-decoration:underline}
+.story h3{font-size:21px}
+.spread{align-items:center;gap:6%}
+.spread .tvis{margin:0;height:300px;border-radius:20px;display:grid;place-items:center}
+.spread .tvis>*{scale:1.45;transform-origin:bottom center}
+#matchSummary{margin-bottom:12px}
+.tcard .adLink{position:relative;font-size:15px;color:#234766;align-self:start}
+.tcard .more{margin-top:auto;line-height:1.4}
+#titels .sec-head{display:block}
+#titels .filters{justify-content:flex-start;max-width:none;margin-top:20px}
+.issue{padding:14px 0;border-bottom:1px solid var(--line)}
+.issue b{display:inline-block;min-width:145px}
+#detail h2{font-size:28px}
+#main .mcell{font-family:inherit;font-size:14px}
+#main .nb-opt small{line-height:1.4}
+#main .nb-opts{grid-template-columns:1fr}
+#main .btn{white-space:normal;text-align:center}
+@media(max-width:800px){
+ .routes,.spread,.stories{grid-template-columns:minmax(0,1fr);gap:20px}
+ .spread .tvis{height:200px}
+ .spread .tvis>*{scale:1}
+ .cover-stage{height:210px}
+ #main .audiences{gap:6px}
+ .audiences a{font-size:15px;padding:9px}
+ .serviceLink{font-size:13px}
+ #main .mcell{font-size:12px;padding:4px}
+ .hero .hero-ctas{gap:10px}
+ .hero .hero-ctas a{flex:auto}
+ #main .hero-reach{margin-top:18px}
+}
+@media(max-width:380px){.brand-logo img{max-width:122px}.serviceLink{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
