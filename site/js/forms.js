@@ -14,7 +14,7 @@
   function timeNl(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }); }
 
   var LABEL = { adverteren: 'Offerte-aanvraag', mediakit: 'Mediakit 2027', abonnement: 'Abonnement', proefabonnement: 'Proefabonnement', event: 'Eventregistratie',
-    nieuwsbrief: 'Nieuwsbriefaanmelding', contact: 'Contactformulier', vacature: 'Open sollicitatie', 'online-marketing': 'Adviesgesprek online marketing', chat: 'Websitechat' };
+    nieuwsbrief: 'Nieuwsbriefaanmelding', contact: 'Contactformulier', vacature: 'Open sollicitatie', chat: 'Websitechat' };
   function labelOf(item) { return LABEL[item.form] || LABEL[item.type] || LABEL.contact; }
 
   // ---------- versturen ----------
@@ -41,7 +41,7 @@
     box.setAttribute('tabindex', '-1');
     box.innerHTML =
       '<div class="cc-top"><div class="seal">' + icon('check') + '</div><div><h4>' + esc(DEMO ? 'Bedankt, dit is een testomgeving' : 'Bedankt' + (item.name ? ', ' + item.name.split(' ')[0] : '')) + '</h4><p>' +
-      esc(DEMO ? 'Er is nog niets verstuurd. Zodra de website live is, gaat je aanvraag naar het juiste team en nemen we contact met je op.' : 'We hebben je aanvraag ontvangen en nemen contact met je op.') + '</p></div></div>' +
+      esc(DEMO ? 'Er is nog niets verstuurd. Dit is een voorbeeld. Je gegevens zijn niet verzonden.' : 'We hebben je aanvraag ontvangen en nemen contact met je op.') + '</p></div></div>' +
       '<div class="cc-meta"><span>' + esc(labelOf(item)) + ' · ' + timeNl(item.at) + '</span></div>' +
       (opts.again ? '<div class="cc-actions"><button type="button" class="btn ghost-light sm" data-again>' + esc(opts.again) + '</button></div>' : '');
     return box;

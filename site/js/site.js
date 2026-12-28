@@ -39,15 +39,14 @@
   function nextPrint(bid) { var t = brandTitles(bid).filter(function (x) { return x.kind === 'Print'; })[0]; return t ? upcoming(t.id, 1)[0] : null; }
 
   // Publieke cijfers per titel (mybusinessmedia.nl). Waarden komen uit MR.db.brands, maar alleen deze velden worden getoond.
-  var STATS = { va: ['circulation', 'reach', 'pageviews', 'nbSubs'], vabe: [], eol: ['pageviews', 'nbSubs'], ab: ['circulation'], con: ['circulation'], eld: ['circulation', 'nbSubs'], kr: ['circulation'], las: [], swz: ['circulation', 'pageviews'], safety: ['nbSubs'], wl: [], sem: [] };
+  var STATS = {va:['circulation','reach','nbSubs'],vabe:['nbSubs'],eol:['nbSubs'],ab:['circulation','nbSubs'],con:['circulation'],eld:['nbSubs'],kr:['circulation','reach','nbSubs'],las:['circulation','reach'],swz:['reach','nbSubs'],safety:[],wl:[]};
   function statLabel(bid, key) { return { circulation: 'oplage', reach: 'bereik', pageviews: 'pageviews/mnd', nbSubs: bid === 'eld' ? 'e-zine' : bid === 'safety' ? 'Safety Update' : 'nieuwsbrief' }[key]; }
   function statsOf(b) { return (STATS[b.id] || []).filter(function (k) { return b[k]; }).map(function (k) { return { v: num(b[k]), l: statLabel(b.id, k), k: k }; }); }
-  var KIND = { Print: ['Print', 'print'], Website: ['Web', 'web'], Nieuwsbrief: ['Nieuwsbrief', 'mail'], Branchegids: ['Branchegids', 'guide'], Event: ['Event', 'event'], SEM: ['Online marketing', 'ads'] };
+  var KIND = { Print: ['Print', 'print'], Website: ['Web', 'web'], Nieuwsbrief: ['Nieuwsbrief', 'mail'], Branchegids: ['Branchegids', 'guide'], Event: ['Event', 'event'] };
   function channelsOf(b) {
-    if (b.id === 'sem') return [['SEA', 'ads'], ['SEO', 'search'], ['Websites', 'site'], ['D.I.P.', 'dip']];
+
     var seen = {}; return brandTitles(b.id).map(function (t) { return KIND[t.kind]; }).filter(function (k) { if (!k || seen[k[0]]) return false; seen[k[0]] = 1; return true; });
   }
-  var LOGOS = { va: 'site/img/logo-vraagenaanbod.svg', eol: 'site/img/logo-engineersonline.svg', swz: 'site/img/logo-swzmaritime.png' };
 
   // ---------- echte beelden (site/img; bronnen in het eindverslag) ----------
   // covers: van mybusinessmedia.nl/wp-content/uploads; screens: headless Chrome-screenshots van de titelsites (26 okt 2026);
@@ -83,7 +82,7 @@
     ],
   };
   function imgTag(src, alt, cls, eager) {
-    return '<img src="site/img/' + src + '" alt="' + esc(alt) + '"' + (cls ? ' class="' + cls + '"' : '') + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" onerror="this.classList.add(\'img-fail\')">';
+    return '<img src="/site/img/' + src + '" alt="' + esc(alt) + '"' + (cls ? ' class="' + cls + '"' : '') + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" onerror="this.classList.add(\'img-fail\')">';
   }
   function siteOf(b) { return b.site.split('/')[0]; }
   function laptop(bid, small) {
@@ -153,12 +152,8 @@
     st.innerHTML = ids.map(function (id, i) {
       var b = brand(id); var k = i - (n - 1) / 2;
       return '<div class="cover-slot" role="button" tabindex="0" data-brand="' + id + '" aria-label="' + esc(b.name) + ', bekijk titel" style="left:calc(50% + ' + (k * 12).toFixed(1) + '%);top:calc(50% + ' + (Math.abs(k) * 4).toFixed(1) + '%);--r:' + (k * 7).toFixed(1) + 'deg;z-index:' + (10 - Math.round(Math.abs(k) * 2)) + '">' + coverHTML(b, { eager: true }) + '</div>';
-    }).join('') + chips();
-    function chips() {
-      var kr = brand('kr'), eol = brand('eol'), va = brand('va');
-      var C = [['Proefabonnement · ' + kr.name, kr.color, 'left:0;top:6%'], ['Opt-in · ' + eol.name + ' nieuwsbrief', eol.color, 'right:0;top:0'], ['Offerte · ' + va.short + ' 1/2 pagina', va.color, 'left:14%;bottom:6%'], ['Aanmelding · SAFETY Event 2027', '#e3a008', 'right:2%;bottom:0']];
-      return C.map(function (c, i) { return '<span class="stage-chip" style="' + c[2] + ';--c:' + c[1] + ';animation-delay:' + (i * 1.3) + 's"><i></i>' + esc(c[0]) + '</span>'; }).join('');
-    }
+    }).join('');
+
   }
   function countUp() {
     $$('.count[data-to]').forEach(function (el) {
@@ -179,94 +174,172 @@
     });
     return out;
   }
-  function renderTicker() {
-    var tr = $('#tickerTrack'); if (!tr) return;
-    var items = newsItems().slice(0, 14);
-    if (!items.length) { tr.parentNode.parentNode.hidden = true; return; }
-    var html = items.map(function (n) { return '<span><b style="' + cv(n.b.color) + '">' + esc(n.b.short) + '</b>' + esc(n.text) + '</span>'; }).join('');
-    tr.innerHTML = html + html.replace(/<span>/g, '<span aria-hidden="true">');
+  // Gedeelde inhoud voor de keuzehulp, titelpagina's en nieuwsbrieven.
+  const media = {
+    va: ['vraag-en-aanbod','Volg investeringen, materiaalprijzen en ondernemersverhalen uit de Nederlandse maakindustrie.'],
+    vabe: ['vraag-en-aanbod-belgie','Lees hoe Vlaamse maakbedrijven investeren in machines, mensen en nieuwe productieprocessen.'],
+    eol: ['engineersonline','Ontdek nieuwe componenten en leer hoe andere engineers ontwerpvraagstukken oplossen.'],
+    ab: ['aandrijven-en-besturen','Verdiep je in aandrijvingen, motion control, robotica en machinebesturing.'],
+    con: ['constructeur','Van eerste berekening tot werkend ontwerp. Lees over materiaalkeuze, simulatie en werktuigbouw.'],
+    eld: ['elektro-data','Volg de ontwikkelingen in sensoren, embedded systemen, elektronica en industriële netwerken.'],
+    kr: ['kunststof-en-rubber','Lees over spuitgieten, recycling en nieuwe toepassingen van kunststoffen en rubber.'],
+    las: ['lastechniek','Vergelijk lasprocessen en lees hoe vakgenoten omgaan met normen, inspectie en kwaliteit.'],
+    swz: ['swz-maritime','Lees in het Engels over scheepsontwerp, voortstuwing, offshore en de verduurzaming van de scheepvaart.'],
+    safety: ['safety','Werk aan veiligere machines met praktijkvoorbeelden over risicobeoordeling, normen en beveiliging.'],
+    wl: ['wie-levert','Vind leveranciers van industriële producten en diensten voor je volgende project.']
+  };
+  const topics = {
+    'Maakindustrie':['va','vabe','wl'], 'Machinebouw':['con','ab','eol','va'],
+    'Elektrotechniek':['eld','eol'], 'Automatisering':['ab','eld','eol'],
+    'Kunststof en rubber':['kr'], 'Maritiem':['swz'], 'Lassen en metaal':['las','va','vabe'],
+    'Machineveiligheid':['safety','eol'], 'Aandrijftechniek':['ab','con']
+  };
+  const urlFor = (id,ad=false) => (ad ? '/adverteren/' : '/merken/') + media[id][0] + '/';
+  const siteLink = b => '<a class="btn navy" href="https://www.' + esc(b.site) + '">Bezoek ' + esc(b.name) + ' ↗</a>';
+  const chosen = new Set();
+  function renderFilters(){
+    const filters = $('#titleFilters');
+    filters.addEventListener('click', e=>{
+      const chip=e.target.closest('button');
+      if(!chip) return;
+      const topic=chip.dataset.topic;
+      if(!topic) chosen.clear();
+      else if(chosen.has(topic)) chosen.delete(topic);
+      else chosen.add(topic);
+      update();
+    });
+    function update(){
+      for(const chip of filters.children) chip.setAttribute('aria-pressed',chip.dataset.topic ? chosen.has(chip.dataset.topic) : !chosen.size);
+      const list=brands.filter(b=>!chosen.size || [...chosen].some(t=>topics[t].includes(b.id)));
+      $('#matchSummary').textContent=list.length+' vakmedi'+(list.length===1?'um':'a');
+      $('#titlesGrid').innerHTML=list.map(card).join('');
+    }
+    filters.innerHTML=['',...Object.keys(topics)].map(t=>'<button class="chip" style="'+cv('#18375f')+'" data-topic="'+t+'">'+(t||'Alle vakmedia')+'</button>').join('');
+    update();
   }
-
-  // ---------- portfolio ----------
-  var curFilter = 'all';
-  function renderFilters() {
-    var f = $('#titleFilters'); if (!f || !DB) return;
-    var opts = [{ id: 'all', name: 'Alle titels', color: '#18375f' }].concat(DB.entities);
-    f.innerHTML = opts.map(function (e) { var n = e.id === 'all' ? brands.length : brands.filter(function (b) { return b.entity === e.id; }).length; return '<button type="button" class="chip" data-filter="' + e.id + '" aria-pressed="' + (e.id === curFilter) + '" style="' + cv(e.color) + '"><span class="dot"></span>' + esc(e.name) + ' <small>' + n + '</small></button>'; }).join('');
-    f.addEventListener('click', function (e) { var b = e.target.closest('[data-filter]'); if (!b) return; curFilter = b.dataset.filter; $$('[data-filter]', f).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); renderTitles(); });
+  function card(b){
+    return `<article class="tcard" style="${cv(b.color)}">${tcardVisual(b)}
+      <div><h3>${esc(b.name)}</h3><div class="tl">${media[b.id][1]}</div></div>
+      <a class="more" href="${urlFor(b.id)}">Ontdek ${esc(b.name)} →</a>
+      <a class="adLink" href="${urlFor(b.id,true)}">Adverteren</a></article>`;
   }
-  function renderTitles() {
-    var g = $('#titlesGrid'); if (!g) return;
-    if (!DB) { g.innerHTML = '<p class="muted">De titels konden niet worden geladen.</p>'; return; }
-    var list = brands.filter(function (b) { return curFilter === 'all' || b.entity === curFilter; });
-    g.innerHTML = list.map(function (b) {
-      var st = statsOf(b).slice(0, 4);
-      var ch = channelsOf(b);
-      return '<article class="tcard rv' + (b.id === 'sem' ? ' oms' : '') + '" data-brand="' + b.id + '" style="' + cv(b.color) + '">' +
-        tcardVisual(b) +
-        '<div class="tcard-top"><div><span class="ent">' + esc(entityName(b.entity)) + (b.lang === 'EN' ? ' · Engelstalig' : '') + '</span><h3>' + esc(b.name) + '</h3><div class="tl">' + esc(b.tagline) + '</div></div></div>' +
-        '<div class="channels">' + ch.map(function (c) { return '<span class="ch">' + icon(c[1]) + esc(c[0]) + '</span>'; }).join('') + '</div>' +
-        (st.length ? '<div class="stats">' + st.map(function (s) { return '<div class="stat"><b>' + s.v + '</b><span>' + esc(s.l) + '</span></div>'; }).join('') + '</div>' : '<div class="stats"><div class="stat" style="grid-column:1/-1"><b style="font-size:15px">' + esc(b.site.split('/')[0]) + '</b><span>' + esc(b.audience.length > 60 ? b.audience.slice(0, 58) + '...' : b.audience) + '</span></div></div>') +
-        '<button type="button" class="more link-plain" data-brand="' + b.id + '" aria-label="Bekijk ' + esc(b.name) + '">Bekijk titel ' + icon('arrow').replace('<svg', '<svg width="16" height="16"') + '</button></article>';
+  function articles(id,limit){
+    const used=new Set();
+    return newsItems().filter(n=>{
+      const m=newsImg(n.text);
+      if(!m || !m[3] || used.has(m[3]) || (id ? n.b.id!==id : used.has(n.b.id))) return false;
+      used.add(m[3]); used.add(n.b.id);
+      return true;
+    }).slice(0,limit).map(n=>{
+      const m=newsImg(n.text);
+      return `<article class="story"><a href="${esc(m[3])}">${imgTag('photos/nieuws/'+m[2]+'.webp','')}
+        <small>${esc(n.b.name)}</small><h3>${esc(n.text)} ↗</h3></a></article>`;
     }).join('');
-    observe();
+  }
+  function front(){
+    $('#homeContent').innerHTML=`
+      <div class="routes">
+        <div><div class="kicker">Voor lezers</div><h2>Wat speelt er in jouw vak?</h2>
+        <p>Lees praktijkverhalen, vergelijk vakbladen of volg je vakgebied via een gratis nieuwsbrief.</p>
+        <div class="actions"><a href="/nieuwsbrieven/">Gratis nieuwsbrieven →</a><a href="/abonneren/">Abonnementen →</a></div></div>
+        <div><div class="kicker">Voor adverteerders</div><h2>Wie wil je bereiken?</h2>
+        <p>Ontdek waar engineers, inkopers en technische beslissers lezen en stel je campagne samen.</p>
+        <div class="actions"><a href="/mediabrochures/">Mediabrochures →</a><a href="/campagne-samenstellen/">Campagne samenstellen →</a></div></div>
+      </div>
+      <div class="actions between"><h2>Onze vakmedia</h2><a href="/merken/">Alle vakgebieden →</a></div>
+      <div class="brandStrip">${brands.map(b=>`<a href="${urlFor(b.id)}" style="--brand:${b.color}">${esc(b.name)}</a>`).join('')}</div>
+      <div class="actions between"><h2>Uit de redacties</h2><a href="/nieuws/">Meer artikelen →</a></div>
+      <div class="stories">${articles(null,3)}</div>
+      <div class="routes"><div><div class="kicker">Evenementen</div><h2>Veilig werken met machines</h2>
+      <a href="/evenementen/">Ontdek het SAFETY Event →</a></div>
+      <div><div class="kicker">Over MYbusinessmedia</div><h2>125+ jaar Vraag&amp;Aanbod</h2>
+      <a href="/over-ons/">Maak kennis met de uitgeverij →</a></div></div>`;
+  }
+  function detail(b,ad){
+    const id=b.id, name=esc(b.name), ts=brandTitles(id), print=ts.find(t=>t.kind==='Print');
+    const nb=ts.find(t=>NB_OPTIN[t.code]), slug=media[id][0];
+    const stories=articles(id,3);
+    const editions=print ? DB.editions.filter(e=>e.titleId===print.id && e.date>=todayIso).sort((a,b)=>a.date.localeCompare(b.date)) : [];
+    const actions=ts.filter(t=>['Print','Website','Nieuwsbrief'].includes(t.kind) && cfgProducts(t).length)
+      .map(t=>`<a class="btn navy" href="/campagne-samenstellen/?kanaal=${t.id}">${t.kind} plannen</a>`).join('');
+    const reader=`${id==='swz'?'<p>Als abonnee kun je terugbladeren in het digitale archief vanaf 1919.</p>':''}<div class="actions">${siteLink(b)}
+      ${nb?`<a class="btn primary" href="/nieuwsbrieven/?titel=${slug}">Gratis nieuwsbrief</a>`:''}
+      ${print?`<a class="btn" href="/abonneren/?titel=${slug}">Bekijk abonnementen</a>`:''}
+      ${id==='safety'?'<a href="/evenementen/">Bekijk het evenement</a>':''}</div>
+      ${nb?'<p>Nieuwsbrief · '+esc(b.nbFreq||'')+' · '+(id==='swz'?'Engels':'Nederlands')+'</p>':''}`;
+    const advertiser=`<h3>Wie bereik je?</h3><p>${esc(b.audience)}</p>
+      <div class="actions">${statsOf(b).map(s=>'<strong>'+s.v+' '+esc(s.l)+'</strong>').join('')}</div>
+      <div class="actions">${actions}</div>
+      <div class="actions">${id!=='wl'?`<a class="btn primary" href="/mediabrochures/?titel=${slug}">Mediabrochure aanvragen</a>`:''}
+      <a href="/contact/?titel=${slug}">Persoonlijk advies →</a></div>`;
+    $('#detail').innerHTML=`<div class="wrap"><a href="/merken/">← Alle vakmedia</a>
+      <nav class="audiences" aria-label="Kies je rol"><a aria-current="${!ad}" href="${urlFor(id)}">Voor lezers</a><a aria-current="${ad}" href="${urlFor(id,true)}">Voor adverteerders</a></nav>
+      <div class="spread" style="${cv(b.color)}"><div><h1>${name}</h1><p class="lead">${media[id][1]}</p>${ad?advertiser:reader}</div>${tcardVisual(b)}</div>
+      ${!ad&&stories?'<h2>Lees verder bij '+name+'</h2><div class="stories">'+stories+'</div>':''}
+      ${editions.length?'<h2>Komende edities</h2>'+editions.map(e=>'<p class="issue"><b>'+esc(dateNl(e.date,true))+'</b> '+esc(e.theme||name)+(ad&&e.closing?' · Sluit '+esc(dateNl(e.closing,true))+(e.materials?' · Aanleveren '+esc(dateNl(e.materials,true)):''):'')+'</p>').join(''):''}
+      ${!ad?'<a href="/contact/?redactie=1&titel='+slug+'">Stuur een tip naar de redactie →</a>':''}</div>`;
+  }
+  function openTitle(id){ location.assign(urlFor(id)); }
+  const paths={top:'',titels:'merken',adverteren:'adverteren',abonneren:'abonneren',events:'evenementen',nieuws:'nieuws',nieuwsbrief:'nieuwsbrieven',mediakit:'mediabrochures',configurator:'campagne-samenstellen',service:'klantenservice','over-ons':'over-ons',contact:'contact'};
+  const route=id=>id==='werken-bij'?'/over-ons/#werken-bij':id in paths?'/'+(paths[id]?paths[id]+'/':''):'#'+id;
+  function showPage(){
+    const [path,slug]=location.pathname.split('/').slice(1);
+    const params=new URLSearchParams(location.search);
+    const id=Object.keys(paths).find(k=>paths[k]===path)||'top';
+    const b=brands.find(b=>media[b.id][0]===(slug||params.get('titel')));
+    const isDetail=slug && b;
+    for(const key of ['nieuwsbrief','configurator','mediakit']){
+      const section=document.createElement('section');
+      section.className='section';
+      section.innerHTML='<div class="wrap"></div>';
+      section.firstChild.append($('#'+key));
+      $('#main').append(section);
+    }
+    const active=$('#'+(isDetail?'detail':id)).closest('section');
+    for(const section of $$('#main > section')) section.hidden=section!==active && !(section.id==='homeContent'&&id==='top');
+    if(isDetail) detail(b,id==='adverteren');
+    if(id==='top') front();
+    if(id==='adverteren') $('#adBrands').innerHTML=brands.map(b=>'<a href="'+urlFor(b.id,true)+'">'+esc(b.name)+'</a>').join('');
+    if(id==='service') $('#serviceLinks').innerHTML=brands.filter(b=>IMG.cover[b.id]).map(siteLink).join('');
+    if(id==='nieuws') $('#newsGrid').innerHTML=articles(null,12);
+    if(id==='configurator'){
+      const t=title(params.get('kanaal'));
+      if(t && CFG_KINDS.some(k=>k[0]===t.kind)) addLine(t.id,true);
+    }
+    if(b && !isDetail){
+      const print=brandTitles(b.id).find(t=>t.kind==='Print');
+      if(print && id==='abonneren') setAbo(print.code);
+      if(id==='contact'){
+        $('#contactBrand').value=b.id;
+        if(params.has('redactie')) $('[name=topic]').value='Redactie of persbericht';
+      }
+      const opt=MR.ref.OPTINS.find(o=>o.brand===b.id && o.kind==='Nieuwsbrief');
+      if(opt && id==='nieuwsbrief') $('#nbOpts input[value="'+opt.id+'"]').checked=true;
+      const box=$('#mkBrands input[value="'+b.id+'"]');
+      if(box && id==='mediakit') box.checked=true;
+    }
+    if(id!=='top'){
+      const head=$('h1,h2,h3',active);
+      if(head && head.tagName!=='H1'){
+        const h=document.createElement('h1'); h.textContent=head.textContent; head.replaceWith(h);
+      }
+      document.title=(isDetail?(id==='adverteren'?'Adverteren bij ':'')+b.name:head.textContent)+' · MYbusinessmedia';
+      if(isDetail) $('meta[name=description]').content=media[b.id][1];
+    }
+    for(const a of $$('a[href^="#"]')) a.setAttribute('href',route(a.hash.slice(1)));
+    const legacy=location.hash.slice(1);
+    if(legacy in paths && legacy!==id) location.replace(route(legacy));
+    else if(legacy==='werken-bij') document.getElementById(legacy).scrollIntoView();
   }
 
   // Beeldstrook bovenaan een titelkaart: echte cover en/of de website in een laptopframe.
   function tcardVisual(b) {
     var cov = IMG.cover[b.id], scr = IMG.screen[b.id], inner = '';
-    if (b.id === 'sem') inner = '<div class="tv-photo">' + imgTag('photos/case-vanwees.webp', 'Twee medewerkers van Van Wees Waalwijk aan tafel, met een 3D-model op het scherm') + '<span class="tv-chip">Klantcase Van Wees Waalwijk</span></div>';
-    else if (cov && scr) inner = '<div class="tv-laptop">' + laptop(b.id, true) + '</div><div class="tv-cover">' + coverHTML(b) + '</div>';
+
+    if (cov && scr) inner = '<div class="tv-laptop">' + laptop(b.id, true) + '</div><div class="tv-cover">' + coverHTML(b) + '</div>';
     else if (cov) inner = '<div class="tv-cover solo">' + coverHTML(b) + '</div>';
     else if (scr) inner = '<div class="tv-laptop wide">' + laptop(b.id, true) + '</div>' + (b.id === 'eol' ? '<div class="tv-cover tablet"><div class="cover-real">' + imgTag('covers/eol-nieuwsbrief.webp', 'Engineersonline-nieuwsbrief op een tablet', 'cover-photo') + '</div></div>' : IMG.mobile[b.id] ? '<div class="tv-phone">' + phone(b.id, true) + '</div>' : '');
     return '<div class="tvis" style="--bgc:' + tint(b.color, 0.12) + '">' + inner + '</div>';
-  }
-  // Beeld in het titelvenster: website op laptop en telefoon, plus extra foto's waar die er zijn.
-  function dlgMedia(b) {
-    var out = '';
-    if (IMG.screen[b.id]) out += '<figure class="dlg-devices' + (IMG.mobile[b.id] ? '' : ' solo') + '">' + laptop(b.id) + phone(b.id) + '<figcaption>' + esc(siteOf(b)) + ' zoals bezoekers het nu zien' + (IMG.mobile[b.id] ? ', op desktop en mobiel' : '') + '</figcaption></figure>';
-    if (b.id === 'swz') out += '<figure class="dlg-photo">' + imgTag('photos/swz-coverfoto-okt-2026.webp', 'Coverfoto SWZ|Maritime oktober 2026: het 69 meter lange zeiljacht Zero van Vitters (foto Tom van Oossanen, Vitters Shipyard)') + '<figcaption>Coverfoto van het oktobernummer 2026 (foto Tom van Oossanen, Vitters Shipyard)</figcaption></figure>';
-    if (b.id === 'safety') out += '<div class="dlg-photos">' + imgTag('photos/safety-zaal.webp', 'Bezoekers in de zaal van het SAFETY Event') + imgTag('photos/safety-stands.webp', 'Gesprekken bij de stands op het SAFETY Event') + '</div>';
-    if (b.id === 'sem') out += '<figure class="dlg-photo">' + imgTag('photos/case-vanwees-werkplaats.webp', 'Werkplaats van Van Wees Waalwijk') + '<figcaption>Klantcase Van Wees Waalwijk: nieuwe website en SEO om het brede dienstenpakket online zichtbaar te maken</figcaption></figure>';
-    return out;
-  }
-
-  // ---------- titeldetail (dialog) ----------
-  function openDialog(dlg) { if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', ''); }
-  function closeDialog(dlg) { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
-  function bindDialog(dlg) {
-    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) closeDialog(dlg); });
-  }
-  function openTitle(bid) {
-    var b = brand(bid); var dlg = $('#titleDlg'); if (!b || !dlg) return;
-    var ts = brandTitles(bid);
-    var print = ts.filter(function (t) { return t.kind === 'Print'; })[0];
-    var nb = ts.filter(function (t) { return t.kind === 'Nieuwsbrief'; })[0];
-    var web = ts.filter(function (t) { return t.kind === 'Website'; })[0];
-    var st = statsOf(b);
-    var cfgT = [print, web, nb].filter(function (x) { return x && cfgProducts(x).length; })[0];
-    var eds = print ? upcoming(print.id, 4) : [];
-    var edHtml = eds.length ? '<ul class="ed-list">' + eds.map(function (e) { return '<li><span class="code">' + esc(e.code) + '</span><span><b>' + esc(e.theme || 'Editie ' + e.number) + '</b></span><span class="when">verschijnt ' + dateNl(e.date) + '<br>sluiting ' + dateNl(e.closing) + '</span></li>'; }).join('') + '</ul>'
-      : nb ? '<ul class="ed-list">' + upcoming(nb.id, 4).map(function (e) { return '<li><span class="code">' + esc(nb.code) + '</span><span>' + esc(dayNl(e.date)) + '</span><span class="when">sluiting ' + dateNl(e.closing) + '</span></li>'; }).join('') + '</ul>'
-      : bid === 'safety' ? '<p>SAFETY Event 2027 en het gratis SAFETY-webinar op 11 en 12 november.</p>' : '<p class="muted">Doorlopend zichtbaar, per maand of per jaar.</p>';
-    var prods = products.filter(function (p) { return ts.some(function (t) { return t.id === p.titleId; }) && /ADV|WEB|NB|GIDS|EVENT|SEM/.test(p.type) && p.price > 0; });
-    var seen = {}; prods = prods.filter(function (p) { if (seen[p.name]) return false; seen[p.name] = 1; return true; }).slice(0, 8);
-    var abo = print ? [product(print.code + 'JRBIN'), product(print.code + 'PRFABO')].filter(Boolean) : [];
-    var logo = LOGOS[bid] ? '<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:inline-block"><img src="' + LOGOS[bid] + '" alt="Logo ' + esc(b.name) + '" style="height:30px;width:auto"></div>' : '';
-    dlg.style.setProperty('--c', b.color); dlg.style.setProperty('--ci', ink(b.color));
-    dlg.innerHTML = '<div class="dlg-head" style="' + cv(b.color) + '"><button type="button" class="dlg-close" data-close aria-label="Sluiten">' + icon('close') + '</button><div><div class="kicker">' + esc(entityName(b.entity)) + ' · ' + esc(b.site.split('/')[0]) + '</div><h2 id="titleDlgName">' + esc(b.name) + '</h2><p>' + esc(b.tagline) + '</p></div><div class="mini-cover">' + (IMG.cover[bid] ? coverHTML(b) : bid === 'eol' ? '<div class="cover-real">' + imgTag('covers/eol-nieuwsbrief.webp', 'Engineersonline-nieuwsbrief op een tablet', 'cover-photo') + '</div>' : '') + '</div></div>' +
-      '<div class="dlg-body">' + dlgMedia(b) +
-      (logo || st.length ? '<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">' + logo + (st.length ? '<div class="stats" style="flex:1;min-width:min(100%,240px);grid-template-columns:repeat(auto-fit,minmax(118px,1fr))">' + st.map(function (s) { return '<div class="stat"><b>' + s.v + '</b><span>' + esc(s.l) + '</span></div>'; }).join('') + '</div>' : '') + '</div>' : '') +
-      '<div><h4>Voor wie</h4><p style="margin:0">' + esc(b.audience) + (b.nbFreq ? '. Nieuwsbrief: ' + esc(b.nbFreq) + '.' : '.') + (bid === 'va' ? ' Vraag&amp;Aanbod bestaat al meer dan 125 jaar.' : '') + (b.lang === 'EN' ? ' Engelstalig.' : '') + '</p></div>' +
-      '<div class="dlg-cols"><div><h4>' + (print ? 'Komende edities en thema\'s' : nb ? 'Komende nieuwsbrieven' : 'Planning') + '</h4>' + edHtml + '</div>' +
-      '<div><h4>' + (bid === 'sem' ? 'Diensten' : 'Advertentievormen') + '</h4>' + (prods.length ? '<ul class="price-list">' + prods.map(function (p) { return '<li><span>' + esc(p.name) + '</span><span>' + money(p.price) + (p.unit === 'maand' ? ' p/m' : p.unit === 'jaar' ? ' p/j' : '') + '</span></li>'; }).join('') + '</ul>' : '<p class="muted">Op aanvraag.</p>') +
-      (abo.length ? '<h4 style="margin-top:18px">Abonnement</h4><ul class="price-list">' + abo.map(function (p) { return '<li><span>' + esc(p.aboKind === 'Proef' ? 'Proefabonnement (3 edities)' : 'Jaarabonnement print + digitaal') + '</span><span>' + (p.price ? money(p.price) + ' p/j' : 'gratis') + '</span></li>'; }).join('') + '</ul>' : '') + '</div></div>' +
-            '<div class="dlg-actions">' +
-      (bid === 'sem' ? '<a class="btn primary" href="#online-marketing" data-close>Plan een adviesgesprek</a>' : bid === 'safety' ? '<a class="btn primary" href="#events" data-close>Naar SAFETY Event 2027</a>' : cfgT ? '<button type="button" class="btn primary" data-advertise="' + esc(cfgT.id) + '">Adverteren in ' + esc(b.short) + '</button>' : '<a class="btn primary" href="#mediakit" data-close>Mediakit 2027 aanvragen</a>') +
-      (print ? '<button type="button" class="btn" data-subscribe="' + print.code + '">Abonneren</button>' : '') +
-      (nb ? '<button type="button" class="btn" data-newsletter="' + nb.code + '">Nieuwsbrief ontvangen</button>' : '') +
-      '<a class="btn" href="https://www.' + esc(b.site.split('/')[0]) + '" target="_blank" rel="noopener">' + esc(b.site.split('/')[0]) + '</a></div></div>';
-    openDialog(dlg);
   }
 
   // ---------- advertentieformaten ----------
@@ -303,16 +376,16 @@
   }
   function renderMediakitBrands() {
     var box = $('#mkBrands'); if (!box) return;
-    box.innerHTML = brands.filter(function (b) { return b.id !== 'wl'; }).map(function (b) { return '<label class="check"><input type="checkbox" name="brands" value="' + b.id + '"> ' + esc(b.id === 'sem' ? 'Online marketing' : b.name) + '</label>'; }).join('');
+    box.innerHTML = brands.filter(function (b) { return b.id !== 'wl'; }).map(function (b) { return '<label class="check"><input type="checkbox" name="brands" value="' + b.id + '"> ' + esc(b.name) + '</label>'; }).join('');
   }
 
   // ---------- campagneconfigurator ----------
   var CFG_KINDS = [['Print', 'Print'], ['Website', 'Web'], ['Nieuwsbrief', 'Nieuwsbrief']];
   var lines = []; // { titleId, productId, editions: [] }
   function cfgProducts(t) { var type = { Print: 'ADV', Website: 'WEB', Nieuwsbrief: 'NB' }[t.kind]; return products.filter(function (p) { return p.titleId === t.id && p.type === type && p.price > 0; }); }
-  function cfgEditions(t) { return upcoming(t.id, t.kind === 'Print' ? 6 : t.kind === 'Nieuwsbrief' ? 8 : 6); }
+  function cfgEditions(t) { return upcoming(t.id, t.kind === 'Print' ? 12 : t.kind === 'Nieuwsbrief' ? 8 : 6); }
   function needsEditions(p) { return p && p.unit !== 'jaar'; }
-  function lineCalc(l) { var p = DB.products.filter(function (x) { return x.id === l.productId; })[0]; var q = needsEditions(p) ? Math.max(1, l.editions.length) : 1; return { p: p, q: q, total: p ? p.price * q : 0 }; }
+  function lineCalc(l) { var p = DB.products.filter(function (x) { return x.id === l.productId; })[0]; var q = needsEditions(p) ? l.editions.length : 1; return { p: p, q: q, total: p ? p.price * q : 0 }; }
   function renderMatrix() {
     var m = $('#cfgMatrix'); if (!m) return;
     if (!DB) { m.innerHTML = '<p class="muted">De tarieven konden niet worden geladen.</p>'; return; }
@@ -320,34 +393,32 @@
     m.innerHTML = '<div class="mrow head"><span></span>' + CFG_KINDS.map(function (k) { return '<span>' + (k[1] === 'Nieuwsbrief' ? '<span class="mn-l">Nieuwsbrief</span><span class="mn-s">NB</span>' : k[1]) + '</span>'; }).join('') + '</div>' + rows.map(function (b) {
       return '<div class="mrow" style="' + cv(b.color) + '"><span class="mname"><i></i><span class="mn-l">' + esc(b.name) + '</span><span class="mn-s" aria-hidden="true">' + esc(b.short) + '</span></span>' + CFG_KINDS.map(function (k) {
         var t = brandTitles(b.id).filter(function (x) { return x.kind === k[0] && cfgProducts(x).length; })[0];
-        return t ? '<button type="button" class="mcell" data-cfg="' + t.id + '" aria-pressed="' + lines.some(function (l) { return l.titleId === t.id; }) + '" aria-label="' + esc(t.name) + ' (' + t.code + ')">' + t.code + '</button>' : '<span class="mcell none" aria-hidden="true"></span>';
+        return t ? '<button type="button" class="mcell" data-cfg="' + t.id + '" aria-pressed="' + lines.some(function (l) { return l.titleId === t.id; }) + '" aria-label="' + esc(t.name) + '">' + (k[0]==='Nieuwsbrief'?'Mail':k[1]) + '</button>' : '<span class="mcell none" aria-hidden="true"></span>';
       }).join('') + '</div>';
     }).join('');
   }
   function addLine(tid, silent) {
     var t = title(tid); if (!t || lines.some(function (l) { return l.titleId === tid; })) return;
     var ps = cfgProducts(t); if (!ps.length) return;
-    var pref = { Print: '1/2-L', Website: 'LEADERBOARD', Nieuwsbrief: 'FULLBANNER' }[t.kind];
-    var p = ps.filter(function (x) { return x.format === pref; })[0] || ps[0];
-    var eds = cfgEditions(t);
-    lines.push({ titleId: tid, productId: p.id, editions: eds.length ? [eds[0].id] : [] });
+    lines.push({ titleId: tid, productId: '', editions: [] });
+
     renderMatrix(); renderLines(); renderSummary();
     if (!silent) { var el = $('.cline[data-tid="' + tid + '"]'); if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }); }
   }
   function removeLine(tid) { lines = lines.filter(function (l) { return l.titleId !== tid; }); renderMatrix(); renderLines(); renderSummary(); }
   function edLabel(t, e) {
-    if (t.kind === 'Print') return '<b>' + esc(e.code) + '</b>' + esc(dateNl(e.date)) + (e.theme ? ' · ' + esc(e.theme) : '') + '<br><span class="muted">sluit ' + esc(dateNl(e.closing)) + '</span>';
-    if (t.kind === 'Nieuwsbrief') return '<b>' + esc(dayNl(e.date)) + '</b><span class="muted">sluit ' + esc(dateNl(e.closing)) + '</span>';
+    if (t.kind === 'Print') return '<b>' + 'Editie ' + esc(e.number) + '</b>' + esc(dateNl(e.date)) + (e.theme ? ' · ' + esc(e.theme) : '') + '<br><span class="muted">sluit ' + esc(dateNl(e.closing)) + (e.materials?' · aanleveren '+esc(dateNl(e.materials)):'') + '</span>';
+    if (t.kind === 'Nieuwsbrief') return '<b>' + esc(dayNl(e.date)) + '</b><span class="muted">sluit ' + esc(dateNl(e.closing)) + (e.materials?' · aanleveren '+esc(dateNl(e.materials)):'') + '</span>';
     return '<b>' + esc(monthNl(e.date)) + '</b>';
   }
   function renderLines() {
     var box = $('#cfgLines'); if (!box) return;
-    if (!lines.length) { box.innerHTML = '<div class="empty-lines">Kies hierboven een of meer titels. Tip: open een titel in het portfolio en klik op "Adverteren in ..."</div>'; return; }
+    if (!lines.length) { box.innerHTML = '<div class="empty-lines">Kies hierboven een of meer kanalen.</div>'; return; }
     box.innerHTML = lines.map(function (l) {
       var t = title(l.titleId), b = brand(t.brandId), c = lineCalc(l), ps = cfgProducts(t), eds = cfgEditions(t);
       return '<div class="cline" data-tid="' + t.id + '" style="' + cv(b.color) + '">' +
-        '<div class="cline-top"><b><span class="code-badge">' + esc(t.code) + '</span> ' + esc(t.name) + '</b><button type="button" class="link-btn" data-remove="' + t.id + '">Verwijderen</button></div>' +
-        '<label class="field"><span>Formaat</span><select data-fmt="' + t.id + '">' + ps.map(function (p) { return '<option value="' + p.id + '"' + (p.id === l.productId ? ' selected' : '') + '>' + esc(p.name) + ' · ' + money(p.price) + (p.unit === 'maand' ? ' per maand' : p.unit === 'jaar' ? ' per jaar' : '') + '</option>'; }).join('') + '</select></label>' +
+        '<div class="cline-top"><b><span class="code-badge">' + esc(t.kind) + '</span> ' + esc(t.name) + '</b><button type="button" class="link-btn" data-remove="' + t.id + '">Verwijderen</button></div>' +
+        '<label class="field"><span>Formaat</span><select data-fmt="' + t.id + '"><option value="">Kies een formaat</option>' + ps.map(function (p) { return '<option value="' + p.id + '"' + (p.id === l.productId ? ' selected' : '') + '>' + esc(p.name) + ' · ' + money(p.price) + (p.unit === 'maand' ? ' per maand' : p.unit === 'jaar' ? ' per jaar' : '') + '</option>'; }).join('') + '</select></label>' +
         '<div class="ed-wrap"' + (needsEditions(c.p) ? '' : ' hidden') + '><div class="field" style="margin-bottom:6px"><span>' + (t.kind === 'Print' ? 'Edities' : t.kind === 'Nieuwsbrief' ? 'Verzenddagen' : 'Maanden') + '</span></div><div class="pills">' +
         eds.map(function (e) { return '<button type="button" class="pill" data-ed="' + e.id + '" data-tid="' + t.id + '" aria-pressed="' + (l.editions.indexOf(e.id) > -1) + '">' + edLabel(t, e) + '</button>'; }).join('') + '</div></div>' +
         '<div class="cline-foot"><span class="cl-calc"></span><b class="cl-total"></b></div></div>';
@@ -357,7 +428,7 @@
   function updateLineFoot(l) {
     var el = $('.cline[data-tid="' + l.titleId + '"]'); if (!el) return;
     var c = lineCalc(l);
-    $('.cl-calc', el).textContent = needsEditions(c.p) ? c.q + ' × ' + money(c.p.price) + (l.editions.length ? '' : ' (kies minstens één)') : '1 × ' + money(c.p.price) + ' per jaar';
+    $('.cl-calc', el).textContent = !c.p ? 'Kies een formaat' : needsEditions(c.p) ? (c.q ? c.q + ' × ' + money(c.p.price) : 'Kies een periode') : '1 × ' + money(c.p.price) + ' per jaar';
     $('.cl-total', el).textContent = money(c.total);
     $('.ed-wrap', el).hidden = !needsEditions(c.p);
   }
@@ -366,9 +437,10 @@
     var sum = 0, rs = {};
     ul.innerHTML = lines.length ? lines.map(function (l) {
       var t = title(l.titleId), c = lineCalc(l); sum += c.total;
-      var b = brand(t.brandId), key = { Print: 'circulation', Website: 'pageviews', Nieuwsbrief: 'nbSubs' }[t.kind];
+      if (!c.p) return '<li>'+esc(t.name)+' · Kies een formaat</li>'; var b = brand(t.brandId), key = { Print:'circulation', Website:'pageviews', Nieuwsbrief:'nbSubs' }[t.kind];
       if ((STATS[b.id] || []).indexOf(key) > -1 && b[key]) rs[b.id + key] = b.short + ' ' + statLabel(b.id, key) + ' ' + num(b[key]);
-      return '<li><span>' + esc(t.code) + ' · ' + esc(c.p.name) + (needsEditions(c.p) ? ' × ' + c.q : '') + '</span><span>' + money(c.total) + '</span></li>';
+      var dates = cfgEditions(t).filter(e=>l.editions.includes(e.id)).map(e=>t.kind==='Website'?monthNl(e.date):dateNl(e.date)+(e.theme?' · '+e.theme:''));
+      return '<li><span>'+esc(t.name)+' · '+esc(c.p.name)+(needsEditions(c.p)?' × '+c.q+'<br>'+esc(dates.join(', ')):'')+'</span><span>'+money(c.total)+'</span></li>';
     }).join('') : '<li class="muted">Nog geen regels</li>';
     tot.textContent = money(sum);
     reach.innerHTML = Object.keys(rs).map(function (k) { return '<span>' + esc(rs[k]) + '</span>'; }).join('');
@@ -388,10 +460,9 @@
     main.addEventListener('change', function (e) {
       var s = e.target.closest('[data-fmt]'); if (!s) return;
       var l = lines.filter(function (x) { return x.titleId === s.dataset.fmt; })[0]; if (!l) return;
-      l.productId = s.value; updateLineFoot(l); renderSummary();
+      l.productId=s.value; if(!needsEditions(lineCalc(l).p)){l.editions=[]; renderLines();} else updateLineFoot(l); renderSummary();
     });
   }
-
 
   // ---------- onze online kanalen (echte screenshots) ----------
   function renderRail() {
@@ -428,8 +499,10 @@
     }).join('');
     $('#aboCover').innerHTML = coverHTML(b, { edition: next });
     var p = product(t.code + abo.kind);
-    $('#aboInfo').innerHTML = '<p><b>' + esc(p.name) + '</b></p><p>' + esc(abo.kind === 'PRFABO' ? t.trial : t.receives) + '</p>' + (next ? '<p class="src-note"><span class="pulse" aria-hidden="true"></span> Je eerste nummer: ' + esc(next.code) + (next.theme ? ' (' + esc(next.theme) + ')' : '') + ', verschijnt ' + esc(dateNl(next.date, true)) + '</p>' : '');
-    $('#aboCancel').textContent = t.cancel || '';
+    $('#aboInfo').innerHTML = '<p><b>' + esc(p.name) + '</b></p><p>' + esc(abo.kind === 'PRFABO' ? t.trial : t.receives) + '</p>' + (next ? '<p class="src-note"><span class="pulse" aria-hidden="true"></span> Je eerste nummer: ' + 'editie '+esc(next.number) + (next.theme ? ' (' + esc(next.theme) + ')' : '') + ', verschijnt ' + esc(dateNl(next.date, true)) + '</p>' : '');
+    $('#benefits').textContent=media[b.id][1]+' '+t.receives;
+    const annual=product(t.code+'JRBIN');
+    $('#aboCancel').textContent = (abo.kind==='PRFABO' && annual ? t.trial+' Daarna '+money(annual.price)+' per jaar. ' : '') + (t.cancel || '');
     $('#aboSchool').hidden = abo.kind !== 'STU'; $('#aboSchool input').required = abo.kind === 'STU';
     $('#aboKivi').hidden = abo.kind !== 'KIVI'; $('#aboKivi input').required = abo.kind === 'KIVI';
     $('#aboSubmit').textContent = abo.kind === 'PRFABO' ? 'Start gratis proefabonnement' : 'Abonnement afsluiten';
@@ -453,60 +526,25 @@
     var list = Object.keys(TICKET_LABEL).map(product).filter(Boolean);
     tk.innerHTML = list.map(function (p, i) { return '<label class="ticket"><input type="radio" name="ticket" value="' + esc(p.code) + '"' + (i === 0 ? ' checked' : '') + ' required><span>' + esc(TICKET_LABEL[p.code]) + '</span><span class="p">' + money(p.price) + '</span></label>'; }).join('');
     tk.addEventListener('change', function () { var v = ($('input[name="ticket"]:checked', tk) || {}).value; $('#evPersonsWrap').hidden = v !== 'Safety Event 2027 Groep'; });
-    if (web) $('#webProgramme').innerHTML = web.programme.map(function (p) { return '<li style="color:#111827">' + esc(p) + '</li>'; }).join('');
+
   }
 
   // ---------- nieuws ----------
   var NB_OPTIN = { VAN: 'va-nb', VRN: 'vabe-nb', EON: 'eol-nb', ABN: 'ab-nb', EDN: 'eld-ezine', KRN: 'kr-nb', SWN: 'swz-nb', SFN: 'safety-nb' };
-  var newsList = [];
-  function renderNews() {
-    var g = $('#newsGrid'); if (!g || !DB) return;
-    var all = newsItems().filter(function (n) { return newsImg(n.text); }).concat(newsItems().filter(function (n) { return !newsImg(n.text); })), picked = [], per = {};
-    all.forEach(function (n) { per[n.t.code] = per[n.t.code] || []; per[n.t.code].push(n); });
-    for (var round = 0; picked.length < 9 && round < 4; round++) Object.keys(per).forEach(function (k) { if (per[k][round] && picked.length < 9) picked.push(per[k][round]); });
-    var le = MR.ref && MR.ref.FEATURED_NEWS;
-    newsList = picked;
-    var fimg = le && newsImg(le.subject);
-    var thumb = function (m, alt) { return m ? '<div class="news-img">' + imgTag('photos/nieuws/' + m[2] + '.webp', alt) + '</div>' : ''; };
-    var feat = le ? '<article class="news feature rv" data-news="f">' + thumb(fimg, 'Beeld bij het artikel: ' + le.subject.split(' | ')[0]) + '<div class="nb"><b style="' + cv('#d0001d') + '">V&amp;A</b><span>' + esc(dateNl(le.at, true)) + '</span></div><h3>' + esc(le.subject.split(' | ')[0]) + '</h3><div class="stats-row"><span><b>' + num(le.sent) + '</b>ontvangers</span><span><b>' + (le.opensRate * 100).toFixed(1).replace('.', ',') + '%</b>geopend</span></div><button type="button" class="go link-plain" data-news="f">Ontvang de V&amp;A-nieuwsbrief →</button></article>' : '';
-    g.innerHTML = feat + picked.map(function (n, i) { return '<article class="news rv" data-news="' + i + '" style="' + cv(n.b.color) + '">' + thumb(newsImg(n.text), 'Beeld bij het artikel: ' + n.text) + '<div class="nb"><b>' + esc(n.b.short) + '</b><span>' + esc(dateNl(n.date)) + '</span></div><h3>' + esc(n.text) + '</h3><button type="button" class="go link-plain" data-news="' + i + '" aria-label="Meer over: ' + esc(n.text) + '">' + esc(n.t.name) + ' →</button></article>'; }).join('');
-    g.addEventListener('click', function (e) { var b = e.target.closest('[data-news]'); if (!b) return; var n = b.dataset.news === 'f' ? { text: le.subject.split(' | ')[0], t: titleByCode('VAN'), b: brand('va'), date: le.at } : newsList[+b.dataset.news]; openNews(n); });
-    observe();
-  }
-  var newsDlg = null;
-  function openNews(n) {
-    if (!newsDlg) { newsDlg = document.createElement('dialog'); newsDlg.className = 'dlg'; newsDlg.setAttribute('aria-labelledby', 'newsDlgT'); document.body.appendChild(newsDlg); bindDialog(newsDlg); }
-    var m = newsImg(n.text);
-    var oid = NB_OPTIN[n.t.code], o = (MR.ref.OPTINS || []).filter(function (x) { return x.id === oid; })[0];
-    newsDlg.style.width = 'min(620px, calc(100vw - 24px))';
-    newsDlg.innerHTML = '<div class="dlg-head" style="' + cv(n.b.color) + ';grid-template-columns:1fr"><button type="button" class="dlg-close" data-close aria-label="Sluiten">' + icon('close') + '</button><div><div class="kicker">' + esc(n.t.name) + ' · ' + esc(dateNl(n.date, true)) + '</div><h2 id="newsDlgT" style="font-size:clamp(22px,3vw,30px)">' + esc(n.text) + '</h2></div></div>' +
-      '<div class="dlg-body">' + (m ? '<figure class="dlg-photo news">' + imgTag('photos/nieuws/' + m[2] + '.webp', 'Beeld bij het artikel: ' + n.text) + '<figcaption>Beeld: ' + esc(siteOf(n.b)) + '</figcaption></figure>' : '') + '<p style="margin:0">Dit verscheen in de ' + esc(n.t.name) + ' van ' + esc(dateNl(n.date, true)) + '. Het hele verhaal lees je op <a href="' + esc(m ? m[3] : 'https://www.' + siteOf(n.b)) + '" target="_blank" rel="noopener">' + esc(siteOf(n.b)) + '</a>.</p>' +
-      '<div><h4>Voortaan als eerste in je inbox?</h4><form class="form" data-inbound="nieuwsbrief" novalidate><input type="hidden" name="list" value="' + esc(oid) + '"><div class="row2"><label class="field"><span>Naam</span><input type="text" name="name" autocomplete="name" required></label><label class="field"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label></div><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="form-foot"><button class="btn primary" type="submit">Aanmelden voor ' + esc(o ? o.label : n.t.name) + '</button></div></form></div></div>';
-    openDialog(newsDlg);
-  }
+
   function renderNbOpts() {
     var box = $('#nbOpts'); if (!box || !MR || !MR.ref) return;
-    box.innerHTML = MR.ref.OPTINS.filter(function (o) { return o.kind === 'Nieuwsbrief'; }).map(function (o) {
-      var b = brand(o.brand); var subs = (STATS[o.brand] || []).indexOf('nbSubs') > -1 && b.nbSubs ? ' · ' + num(b.nbSubs) + ' abonnees' : '';
+    box.innerHTML = MR.ref.OPTINS.filter(function (o) { return o.kind === 'Nieuwsbrief' && o.id !== 'mbm'; }).map(function (o) {
+      var b = brand(o.brand); var subs = ' · ' + (b.lang==='EN'?'Engels':'Nederlands') + ' · ' + media[b.id][1];
       return '<label class="nb-opt"><input type="checkbox" name="list" value="' + o.id + '"><span><b>' + esc(o.id === 'mbm' ? 'Nieuws voor adverteerders' : o.label) + '</b><small>' + esc((o.id === 'mbm' ? 'MYbusinessmedia' : b.nbFreq || '') + subs) + '</small></span></label>';
     }).join('');
   }
 
   // ---------- footer en contact ----------
   function renderFooter() {
-    var ul = $('#footTitles'); if (ul) ul.innerHTML = brands.filter(function (b) { return b.id !== 'sem'; }).map(function (b) { return '<li><a href="#titels" data-brand="' + b.id + '">' + esc(b.name) + '</a></li>'; }).join('');
+    $('#footTitles').innerHTML=brands.map(b=>'<li><a href="'+urlFor(b.id)+'">'+esc(b.name)+'</a></li>').join('');
     var sel = $('#contactBrand'); if (sel) sel.innerHTML += brands.map(function (b) { return '<option value="' + b.id + '">' + esc(b.name) + '</option>'; }).join('');
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
-  }
-  function renderSvcViz() {
-    var V = {
-      bars: '<svg viewBox="0 0 200 56" preserveAspectRatio="none"><g fill="#ee7a1c">' + [14, 20, 18, 28, 26, 36, 44].map(function (h, i) { return '<rect x="' + (12 + i * 26) + '" y="' + (52 - h) + '" width="16" height="' + h + '" rx="3" opacity="' + (0.35 + i * 0.1) + '"/>'; }).join('') + '</g></svg>',
-      rank: '<svg viewBox="0 0 200 56"><g font-family="JetBrains Mono, monospace" font-size="9" fill="#5b6a7f"><text x="12" y="16">3.</text><text x="12" y="32" fill="#b85a0c" font-weight="600">1.</text><text x="12" y="48">2.</text></g><rect x="30" y="9" width="120" height="8" rx="4" fill="#cfd7e2"/><rect x="30" y="25" width="150" height="8" rx="4" fill="#ee7a1c"/><rect x="30" y="41" width="100" height="8" rx="4" fill="#cfd7e2"/><path d="M188 36 V22 M182 28 L188 21 L194 28" stroke="#1f8a4c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
-      site: '<svg viewBox="0 0 200 56"><rect x="40" y="6" width="120" height="44" rx="5" fill="#fff" stroke="#cfd7e2"/><rect x="40" y="6" width="120" height="9" rx="4" fill="#18375f"/><rect x="48" y="21" width="50" height="22" rx="3" fill="#ee7a1c" opacity=".85"/><rect x="104" y="22" width="48" height="5" rx="2" fill="#cfd7e2"/><rect x="104" y="31" width="36" height="5" rx="2" fill="#cfd7e2"/></svg>',
-      dip: '<svg viewBox="0 0 200 56"><path d="M100 6 L150 20 L100 34 L50 20 Z" fill="#ee7a1c" opacity=".9"/><path d="M50 28 L100 42 L150 28" fill="none" stroke="#18375f" stroke-width="2.5"/><path d="M50 36 L100 50 L150 36" fill="none" stroke="#cfd7e2" stroke-width="2.5"/></svg>',
-      social: '<svg viewBox="0 0 200 56"><g stroke="#cfd7e2" stroke-width="2"><line x1="100" y1="28" x2="50" y2="14"/><line x1="100" y1="28" x2="58" y2="46"/><line x1="100" y1="28" x2="150" y2="12"/><line x1="100" y1="28" x2="148" y2="44"/></g><circle cx="100" cy="28" r="10" fill="#ee7a1c"/><g fill="#18375f"><circle cx="50" cy="14" r="6"/><circle cx="58" cy="46" r="6"/><circle cx="150" cy="12" r="6"/><circle cx="148" cy="44" r="6"/></g></svg>',
-    };
-    $$('[data-viz]').forEach(function (el) { el.innerHTML = V[el.dataset.viz] || ''; var s = el.firstChild; if (s) { s.style.width = '100%'; s.style.height = '100%'; } });
   }
 
   // ---------- formulieren ----------
@@ -555,8 +593,8 @@
     },
     adverteren: function (f, v) {
       if (!lines.length) { formAlert(f, '#cfgErr', 'Kies eerst minstens één titel en formaat in de configurator.'); $('#cfgMatrix').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); return false; }
-      var bad = lines.filter(function (l) { var c = lineCalc(l); return needsEditions(c.p) && !l.editions.length; });
-      if (bad.length) { formAlert(f, '#cfgErr', 'Kies bij ' + bad.map(function (l) { return title(l.titleId).code; }).join(', ') + ' minstens één editie of maand.'); return false; }
+      if(lines.some(l=>!l.productId)){formAlert(f,'#cfgErr','Kies voor elk kanaal een formaat.');return false;} var bad=lines.filter(l=>needsEditions(lineCalc(l).p)&&!l.editions.length);
+      if (bad.length) { formAlert(f, '#cfgErr', 'Kies bij ' + bad.map(function (l) { return title(l.titleId).name; }).join(', ') + ' minstens één editie of maand.'); return false; }
       var total = 0;
       var L = lines.map(function (l) {
         var t = title(l.titleId), c = lineCalc(l); total += c.total;
@@ -595,7 +633,7 @@
     },
     contact: function (f, v) { return { brand: v.brand || null, titleCode: v.brand ? titleCodeOf(v.brand) : null, fields: { topic: v.topic, brand: v.brand || null }, summary: v.topic }; },
     vacature: function (f, v) { return { fields: { discipline: v.discipline, linkedin: v.linkedin || null }, message: v.message, summary: v.discipline }; },
-    'online-marketing': function (f, v) { var i = v.interest || []; return { brand: 'sem', titleCode: 'SEM', message: 'Adviesgesprek online marketing' + (i.length ? ': ' + i.join(', ') : '') + (v.url ? '. Website: ' + v.url : '') + '.', fields: { interest: i, url: v.url || null, productInterest: ['SEA / SEO'] }, summary: i.join(', ') || 'online marketing' }; },
+
   };
   function handleSubmit(f) {
     if (!window.MBMForms) return;
@@ -625,23 +663,13 @@
   document.addEventListener('input', function (e) { var w = e.target.closest('.invalid'); if (w) { w.classList.remove('invalid'); var er = w.querySelector('.err'); if (er) er.remove(); e.target.removeAttribute('aria-invalid'); } });
 
   // ---------- acties tussen secties ----------
-  function go(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-brand]');
-    if (t && !t.closest('.config-main')) { e.preventDefault(); openTitle(t.dataset.brand); return; }
-    var a = e.target.closest('[data-advertise]');
-    if (a) {
-      closeDialog($('#titleDlg'));
-      var cf = $('#cfgForm');
-      if (cf && cf.hidden) { var bx = cf.nextElementSibling; if (bx && bx.classList.contains('form-confirm')) bx.remove(); cf.reset(); clearErrors(cf); cf.hidden = false; lines = []; }
-      addLine(a.dataset.advertise, true); go('configurator'); return;
-    }
-    var s = e.target.closest('[data-subscribe]');
-    if (s) { closeDialog($('#titleDlg')); setAbo(s.dataset.subscribe); go('abonneren'); return; }
-    var n = e.target.closest('[data-newsletter]');
-    if (n) { closeDialog($('#titleDlg')); var cb = $('#nbOpts input[value="' + NB_OPTIN[n.dataset.newsletter] + '"]'); if (cb) cb.checked = true; go('nieuwsbrief'); return; }
+  document.addEventListener('click',e=>{
+    const trigger=e.target.closest('[data-brand]');
+    if(trigger) openTitle(trigger.dataset.brand);
   });
-  document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('cover-slot')) { e.preventDefault(); openTitle(e.target.dataset.brand); } });
+  document.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ') && e.target.matches('.cover-slot')){ e.preventDefault(); openTitle(e.target.dataset.brand); }
+  });
 
   // ---------- header, menu, actieve sectie, reveal ----------
   function bindChrome() {
@@ -651,12 +679,8 @@
     var t = $('#menuToggle'), nav = $('#mainNav');
     t.addEventListener('click', function () { var o = !nav.classList.contains('open'); nav.classList.toggle('open', o); t.setAttribute('aria-expanded', String(o)); t.setAttribute('aria-label', o ? 'Menu sluiten' : 'Menu openen'); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); } });
-    if ('IntersectionObserver' in window) {
-      var links = $$('a', nav);
-      var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id); }); }); }, { rootMargin: '-45% 0px -50% 0px' });
-      ['titels', 'adverteren', 'abonneren', 'online-marketing', 'events', 'nieuws', 'over-ons', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
-    }
-    bindDialog($('#titleDlg'));
+    for(const a of $$('a',nav)) if(location.pathname.startsWith(a.pathname)) a.classList.add('on');
+
   }
   var revealIO = null;
   function observe() {
@@ -695,8 +719,8 @@
   }
   // ---------- chat-antwoorden (vooraf geschreven, met data uit content.js) ----------
   function chatAnswer(q) {
-    var t = q.toLowerCase();
-    var link = function (href, txt) { return '<a href="' + href + '">' + esc(txt) + '</a>'; };
+    var t = q.toLowerCase(); if(/opzeg|adres|verhuis|bezorg/.test(t))return {html:'Ga naar de <a href="/klantenservice/">klantenservice</a> voor je abonnement.'};
+    var link = function (href, txt) { return '<a href="' + route(href.slice(1)) + '">' + esc(txt) + '</a>'; };
     if (/collega|mens|medewerker|bellen|spreken|terugbel/.test(t)) return { handoff: true, html: 'Natuurlijk. Laat je naam en e-mailadres achter, dan zet ik dit gesprek door naar een collega. Bellen mag ook: 0570 - 504 300.' };
     if (/deadline|sluit|aanlever|materiaal|wanneer/.test(t)) {
       var rows = ['VEA', 'AEB', 'SWZ'].map(function (c) { var tt = titleByCode(c); var e = tt && upcoming(tt.id, 1)[0]; return e ? '<b>' + esc(tt.name) + '</b> ' + esc(e.code) + (e.theme ? ' (' + esc(e.theme) + ')' : '') + ': sluiting ' + esc(dateNl(e.closing)) + ', verschijnt ' + esc(dateNl(e.date)) : ''; }).filter(Boolean);
@@ -706,13 +730,13 @@
     if (/abonn|opzeg|adres|verhuis|bezorg|student|kivi/.test(t)) { var vj = product('VEAJRBIN'); return { html: 'Je kiest uit een jaarabonnement' + (vj ? ' (Vraag&amp;Aanbod bijvoorbeeld ' + money(vj.price) + ' per jaar)' : '') + ', een gratis proef, een studentenabonnement of KIVI-ledenkorting, zie ' + link('#abonneren', 'Abonneren') + '. Voor wijzigingen of opzeggen helpt klantenservice je: 0570 - 50 43 25. Zal ik je vraag doorzetten?' }; }
     if (/prijs|kost|tarief|advert|banner|pagina|campagne|offerte/.test(t)) {
       var a = product('VEA | 1/2-L'), b = product('EOW | LEADERBOARD'), c = product('EON | FULLBANNER');
-      return { html: 'Een paar voorbeelden uit de actuele tarieven (excl. btw): ' + (a ? '1/2 pagina liggend in Vraag&amp;Aanbod ' + money(a.price) : '') + (b ? ', leaderboard op engineersonline.nl ' + money(b.price) + ' per maand' : '') + (c ? ', full banner in de Engineersonline-nieuwsbrief ' + money(c.price) : '') + '. In de ' + link('#configurator', 'campagneconfigurator') + ' stel je zelf je campagne samen en vraag je direct een offerte aan.' };
+      return { html: 'Een paar voorbeelden uit de voorbeeldtarieven (excl. btw): ' + (a ? '1/2 pagina liggend in Vraag&amp;Aanbod ' + money(a.price) : '') + (b ? ', leaderboard op engineersonline.nl ' + money(b.price) + ' per maand' : '') + (c ? ', full banner in de Engineersonline-nieuwsbrief ' + money(c.price) : '') + '. In de ' + link('#configurator', 'campagneconfigurator') + ' stel je zelf je campagne samen en vraag je direct een offerte aan.' };
     }
     if (/mediakit|media kit|brochure|tarievenkaart/.test(t)) return { html: 'De mediakit 2027 met alle titels, edities, thema\'s en tarieven vraag je ' + link('#mediakit', 'hier aan') + '. Hij komt direct bij onze accountmanagers binnen.' };
     if (/nieuwsbrief|e-zine|newsletter|inbox/.test(t)) return { html: 'We hebben nieuwsbrieven per vakgebied, van Vraag&amp;Aanbod tot de SWZ Newsletter. Kies ze ' + link('#nieuwsbrief', 'hier') + '; je aanmelding staat direct als opt-in in onze Core.' };
     if (/safety|event|webinar|machineveilig|congres/.test(t)) { var ev = DB && DB.events.filter(function (e) { return e.id === 'ev1'; })[0]; return { html: 'Het SAFETY Event 2027 is op ' + (ev ? esc(d(ev.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })) : '2027') + '. Daarvoor is er een gratis SAFETY-webinar op 11 en 12 november. Aanmelden kan ' + link('#events', 'hier') + '.' }; }
     if (/oplage|bereik|lezers|pageview|hoeveel|doelgroep/.test(t)) return { html: 'Samen bereiken onze titels meer dan 200.000 vakprofessionals en mkb\'ers. Vraag&amp;Aanbod heeft een oplage van 10.000 en een bereik van 30.000, Engineersonline trekt 65.000 pageviews per maand en de nieuwsbrief gaat naar 20.000 engineers. Per titel zie je de cijfers bij ' + link('#titels', 'Titels') + '.' };
-    if (/online marketing|\bsea\b|\bseo\b|google|website|vindbaar/.test(t)) return { html: 'We helpen mkb\'ers met SEA, SEO, websites en het Digitaal Informatie Platform. Plan een ' + link('#online-marketing', 'adviesgesprek') + '.' };
+
     if (/vacature|werken|solliciteer|baan/.test(t)) return { html: 'Leuk dat je interesse hebt! Stuur een ' + link('#werken-bij', 'open sollicitatie') + '.' };
     if (/^(hoi|hallo|hey|goedemorgen|goedemiddag|dag)\b/.test(t)) return { html: 'Hoi! Vraag me gerust iets over adverteren, deadlines, abonnementen of het SAFETY Event.' };
     return null;
@@ -723,15 +747,15 @@
   // ---------- start ----------
   function init() {
     bindChrome();
-    renderHero(); countUp(); renderTicker();
-    renderFilters(); renderTitles();
+    if(location.pathname==='/'){renderHero(); countUp();}
+    renderFilters();
     renderFormats(); renderMediakitBrands();
     renderMatrix(); renderLines(); renderSummary(); bindConfigurator();
     renderAboTitles(); renderAbo();
-    renderEvent(); renderNews(); renderRail(); renderNbOpts(); renderFooter(); renderSvcViz();
+    renderEvent(); renderRail(); renderNbOpts(); renderFooter(); showPage();
     $$('.sec-head, .svc, .person, .crow, .lnode, .fact').forEach(function (e) { e.classList.add('rv'); });
     observe();
-    heroStream();
+    if(location.pathname==='/') heroStream();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
