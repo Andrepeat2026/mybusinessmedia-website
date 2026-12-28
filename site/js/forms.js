@@ -41,7 +41,7 @@
     box.setAttribute('tabindex', '-1');
     box.innerHTML =
       '<div class="cc-top"><div class="seal">' + icon('check') + '</div><div><h4>' + esc(DEMO ? 'Bedankt, dit is een testomgeving' : 'Bedankt' + (item.name ? ', ' + item.name.split(' ')[0] : '')) + '</h4><p>' +
-      esc(DEMO ? 'Er is nog niets verstuurd. Dit is een voorbeeld. Je gegevens zijn niet verzonden.' : 'We hebben je aanvraag ontvangen en nemen contact met je op.') + '</p></div></div>' +
+      esc(DEMO ? 'Je gegevens zijn niet verzonden.' : 'We hebben je aanvraag ontvangen en nemen contact met je op.') + '</p></div></div>' +
       '<div class="cc-meta"><span>' + esc(labelOf(item)) + ' · ' + timeNl(item.at) + '</span></div>' +
       (opts.again ? '<div class="cc-actions"><button type="button" class="btn ghost-light sm" data-again>' + esc(opts.again) + '</button></div>' : '');
     return box;
@@ -71,7 +71,7 @@
     fab.addEventListener('click', function () { open(!panel.classList.contains('open')); });
     close.addEventListener('click', function () { open(false); fab.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) { open(false); fab.focus(); } });
-    var QUICK = ['Wat kost adverteren?', 'Wanneer is de deadline?', 'Proefabonnement', 'Mediakit 2027', 'SAFETY Event', 'Een collega spreken'];
+    var QUICK = ['Vakgebied kiezen', 'Gratis nieuwsbrieven', 'Wat kost adverteren?', 'Wanneer is de deadline?', 'Proefabonnement', 'Mediakit 2027', 'SAFETY Event', 'Een collega spreken'];
     quick.innerHTML = QUICK.map(function (q) { return '<button type="button">' + esc(q) + '</button>'; }).join('');
     quick.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) ask(b.textContent); });
     form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value.trim(); if (!v) return; input.value = ''; ask(v); });
@@ -102,7 +102,7 @@
         var it = send({ type: 'chat', form: null, name: name, email: email, message: lastQ || question, transcript: transcript.slice(), fields: { transcript: transcript.slice(), question: question }, summary: 'chat · ' + (lastQ || '').slice(0, 60) });
         d.remove();
         add('sys', 'Doorgezet naar een collega · ' + timeNl(it.at));
-        bot('Gelukt, ' + esc(name.split(' ')[0]) + '. Een collega mailt je naar ' + esc(email) + (DEMO ? '.<div class="form-mini"><span>Testomgeving: er is nog niets verstuurd</span></div>' : '.'), 'Doorgezet naar een collega');
+        bot(DEMO ? 'Testomgeving. Er is geen bericht verstuurd.' : 'Gelukt, ' + esc(name.split(' ')[0]) + '. Een collega mailt je naar ' + esc(email) + (DEMO ? '.<div class="form-mini"><span>Testomgeving: er is nog niets verstuurd</span></div>' : '.'), 'Doorgezet naar een collega');
       });
       setTimeout(function () { var i = f.querySelector('input'); if (i) i.focus(); }, 50);
     }

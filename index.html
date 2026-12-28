@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="/site/css/site.css?v=20261229c">
+<link rel="stylesheet" href="/site/css/site.css?v=20261229d">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 </head>
 <body>
@@ -67,7 +67,7 @@
   </div>
 </header>
 
-<main id="main"><div class="testNote" role="note">Testomgeving · Formulieren versturen niets. Abonnementen en evenementen zijn voorbeelden. Controleer tarieven vóór gebruik.</div>
+<main id="main"><div class="testNote" role="note">Testomgeving · Formulieren versturen niets. Abonnementen en evenementen zijn voorbeelden. SWZ-advertentietarieven uit 2027, overige tarieven ter illustratie.</div>
 
 <!-- HERO -->
 <section class="hero" id="top">
@@ -126,7 +126,8 @@
       </div>
     </div>
     <div class="actions"><a class="btn primary" href="/campagne-samenstellen/">Stel je campagne samen</a><a class="btn navy" href="/mediabrochures/">Mediabrochures</a><a href="/contact/">Vraag persoonlijk advies →</a></div>
-    <div id="adBrands" class="brandStrip"></div>
+    <label class="field pick"><span>Wie wil je bereiken?</span><select id="adTopic"><option value="">Alle doelgroepen</option></select></label>
+    <div aria-live="polite" id="adBrands" class="brandStrip"></div>
     <div class="adv-grid">
       <div>
         <div class="tabs" role="tablist" aria-label="Advertentievormen">
@@ -237,7 +238,7 @@
           <ul class="sum-list" id="cfgSum"></ul>
           <div class="reach-bar" id="cfgReach"></div>
           <div class="sum-total"><span>Indicatie</span><b id="cfgTotal">€ 0</b></div>
-          <p class="sum-note">Excl. btw, op basis van voorbeeldtarieven. De definitieve prijs staat in je offerte.</p>
+          <p class="sum-note">Excl. btw, indicatie per geselecteerde plaatsing. De definitieve prijs staat in je offerte.</p>
           <form class="form" data-inbound="adverteren" id="cfgForm" novalidate>
             <label class="field"><span>Naam</span><input type="text" name="name" autocomplete="name" required></label>
             <label class="field"><span>Bedrijf</span><input type="text" name="company" autocomplete="organization" required></label>
@@ -364,13 +365,14 @@
         <p class="lead">Een selectie van onze redacties. Lees het hele artikel op de website van het vakmedium.</p>
       </div>
     </div>
-    <div class="stories" id="newsGrid"></div>
+    <label class="field pick"><span>Kies een vakmedium</span><select id="articleFilter"><option value="">Alle vakmedia</option></select></label>
+    <div class="stories" aria-live="polite" id="newsGrid"></div>
 
     <div class="nb-box" id="nieuwsbrief">
       <div>
         <div class="kicker" style="color:var(--orange)">Nieuwsbrieven</div>
-        <h3>Elke week het nieuws uit jouw vak</h3>
-        <p>Kies de nieuwsbrieven die bij je passen. Gratis, en je kunt je altijd weer afmelden.</p>
+        <h3>Jouw vaknieuws in je inbox</h3>
+        <p>Kies de nieuwsbrieven die bij je passen. Gratis, en je kunt je altijd weer afmelden.</p><details class="sample"><summary>Bekijk een voorbeeld van EngineersOnline</summary><img src="/site/img/covers/eol-nieuwsbrief.webp" loading="lazy" alt="Voorbeeld van de nieuwsbrief van EngineersOnline"></details>
       </div>
       <form class="form" data-inbound="nieuwsbrief" novalidate>
         <fieldset class="field">
@@ -452,7 +454,7 @@
       <div>
         <div class="kicker">Contact</div>
         <h2>We denken graag met je mee</h2>
-        <p class="lead">Over adverteren, je abonnement, een persbericht of iets anders. Je bericht komt direct bij de juiste collega terecht.</p>
+        <p class="lead">Over adverteren, je abonnement, een persbericht of iets anders. Kies een onderwerp en de bijbehorende titel.</p>
       </div>
     </div>
     <div class="contact-grid">
@@ -538,14 +540,14 @@
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat met MYbusinessmedia" aria-hidden="true">
   <div class="chat-head">
     <div class="av" aria-hidden="true">MY</div>
-    <div><b>MYbusinessmedia</b><small><span class="pulse" aria-hidden="true"></span> Antwoord direct, of een collega</small></div>
+    <div><b>MYbusinessmedia</b><small><span class="pulse" aria-hidden="true"></span> Testversie · Geen verzending</small></div>
     <button type="button" id="chatClose" aria-label="Chat sluiten"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <div class="chat-log" id="chatLog" aria-live="polite"></div>
   <div class="quick" id="chatQuick"></div>
   <form class="chat-form" id="chatForm">
     <label class="sr-only" for="chatInput">Je vraag</label>
-    <input type="text" id="chatInput" autocomplete="off" placeholder="Typ je vraag over adverteren of abonneren">
+    <input type="text" id="chatInput" autocomplete="off" placeholder="Typ je vraag over onze vakmedia">
     <button type="submit" aria-label="Versturen"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
   </form>
 </div>
@@ -553,8 +555,8 @@
 <div class="toast" id="toast" role="status"><span class="pulse" aria-hidden="true"></span><span id="toastText"></span></div>
 
 <!-- inhoud van de website: titels, edities, tarieven (site/js/content.js) -->
-<script src="/site/js/content.js?v=20261229c"></script>
-<script src="/site/js/forms.js?v=20261229c"></script>
-<script src="/site/js/site.js?v=20261229c"></script>
+<script src="/site/js/content.js?v=20261229d"></script>
+<script src="/site/js/forms.js?v=20261229d"></script>
+<script src="/site/js/site.js?v=20261229d"></script>
 </body>
 </html>
