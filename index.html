@@ -453,6 +453,21 @@
         <div class="crow"><div class="ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></div><div><b>E-mail</b><a href="mailto:info@mybusinessmedia.nl">info@mybusinessmedia.nl</a></div></div>
         <div class="crow"><div class="ico"><svg aria-hidden="true"><use href="#i-user"/></svg></div><div><b>Klantenservice abonnementen</b><a href="tel:+31570504325">0570 - 50 43 25</a></div></div>
         <div class="crow"><div class="ico"><svg aria-hidden="true"><use href="#i-doc"/></svg></div><div><b>KvK</b><span>42.164.483</span></div></div>
+        <div class="office-map" style="display:grid;gap:12px;min-width:0">
+          <iframe id="officeMap" title="Google Maps – MYbusinessmedia, Bergstraat 23 in Deventer"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+            style="display:block;width:100%;height:clamp(230px,23vw,300px);border:1px solid var(--line);border-radius:14px"></iframe>
+          <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bergstraat%2023%2C%207411%20ER%20Deventer%2C%20Nederland"
+            target="_blank" rel="noopener noreferrer" aria-label="Plan je route naar Bergstraat 23 in Deventer via Google Maps (nieuw tabblad)">
+            Plan je route <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+        <script>
+          // De pagina's delen dit sjabloon. Laad Google Maps alleen op Contact.
+          if (location.pathname === '/contact/' || location.pathname === '/contact') {
+            document.getElementById('officeMap').src = 'https://www.google.com/maps?q=Bergstraat%2023%2C%207411%20ER%20Deventer%2C%20Nederland&hl=nl&z=17&output=embed';
+          }
+        </script>
       </div>
       <div class="card">
         <form class="form" data-inbound="contact" novalidate>
