@@ -819,3 +819,55 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
  #main .routes a{display:inline-block;padding:6px 0}
  #main .chip{max-width:100%;white-space:normal}
 }
+
+/* Mobiele navigatie en bediening */
+.mobile-service, .chat-panel:not(.open) { visibility: hidden; }
+.mobile-service { display: none; }
+@media (max-width: 1240px) {
+  .main-nav { max-height: calc(100dvh - var(--header-h)); overscroll-behavior: contain; }
+  .main-nav a { min-height: 46px; }
+  .menu-toggle { width: 44px; height: 44px; }
+  .serviceLink { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 800px) {
+  :root { --header-h: 60px; }
+  .site-header .wrap, .header-right { gap: 6px; }
+  .header-right .chat-fab {
+    position: relative; inset: auto; width: 44px; height: 44px; padding: 0;
+    justify-content: center; color: var(--deeper); box-shadow: none;
+  }
+  .chat-fab .lbl, .chat-fab .dotn { display: none; }
+  .chat-panel { right: 12px; bottom: 12px; height: min(560px, calc(100dvh - 24px)); }
+  .chat-head button { flex: 0 0 44px; height: 44px; }
+  .quick { flex-wrap: nowrap; overflow-x: auto; flex: none; padding-bottom: 4px; }
+  .quick button { flex: none; min-height: 44px; }
+  body input, body textarea, body select, .chat-form input, .cline select { font-size: 16px; min-width: 0; max-width: 100%; }
+  #main .chip, #main .tab, #main .mcell { min-height: 44px; }
+  .cdata, .crow, .form, .field, .cline, .lines { min-width: 0; overflow-wrap: anywhere; }
+  .crow { grid-template-columns: 40px minmax(0, 1fr); }
+  .cline { grid-template-columns: minmax(0, 1fr); }
+  .cline-foot { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  #main .testNote { line-height: 1.4; padding: 7px 12px; }
+  .hero { padding: 24px 0; }
+  .hero h1 { margin-bottom: 14px; text-wrap: balance; }
+  .hero .lead { font-size: 16px; line-height: 1.5; }
+  .hero .hero-ctas { margin-top: 20px; }
+  .hero .hero-ctas a { flex: 1 1 100%; }
+  .tabs { width: 100%; gap: 2px; padding: 3px; }
+  #main .tab { flex: 1 1 auto; padding: 0 5px; font-size: 14px; }
+  .matrix { gap: 14px; }
+  .mrow { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  .mrow.head, .mname .mn-s { display: none; }
+  .mname { grid-column: 1/-1; font-size: 15px; }
+  .mname .mn-l { display: inline; }
+  #main .mcell { font-size: 13px; }
+}
+@media (max-width: 389px) {
+  .header-right .serviceLink, #main .mk-card .kit { display: none; }
+  .main-nav .mobile-service { display: block; visibility: visible; }
+  #main .mk-card > :is(h1,h3,.kicker) { margin-right: 0; }
+  .chat-head .av { display: none; }
+  .crow { padding: 12px; gap: 8px; }
+}
