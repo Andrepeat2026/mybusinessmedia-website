@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/site/css/site.css?v=20261229-tablet2">
+<link rel="stylesheet" href="/site/css/site.css?v=20261229-desktop1">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 </head>
 <body>
@@ -63,6 +63,9 @@
 
     </nav>
     <div class="header-right"><a class="serviceLink" href="/klantenservice/">Klantenservice</a>
+      <button class="chat-fab" id="chatFab" aria-label="Stel je vraag" type="button" aria-expanded="false" aria-controls="chatPanel">
+        <svg aria-hidden="true"><use href="#i-chat"/></svg><span class="lbl">Stel je vraag</span><span class="dotn" aria-hidden="true"></span>
+      </button>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="mainNav"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -539,9 +542,6 @@
 </footer>
 
 <!-- CHAT -->
-<button class="chat-fab" id="chatFab" aria-label="Stel je vraag" type="button" aria-expanded="false" aria-controls="chatPanel">
-  <svg aria-hidden="true"><use href="#i-chat"/></svg><span class="lbl">Stel je vraag</span><span class="dotn" aria-hidden="true"></span>
-</button>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat met MYbusinessmedia" aria-hidden="true">
   <div class="chat-head">
     <div class="av" aria-hidden="true">MY</div>
@@ -562,6 +562,6 @@
 <!-- inhoud van de website: titels, edities, tarieven (site/js/content.js) -->
 <script src="/site/js/content.js?v=20261229d"></script>
 <script src="/site/js/forms.js?v=20261229d"></script>
-<script src="/site/js/site.js?v=20261229-tablet1"></script>
+<script src="/site/js/site.js?v=20261229-desktop1"></script>
 </body>
 </html>

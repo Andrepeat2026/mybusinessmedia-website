@@ -155,7 +155,7 @@
     var n = ids.length;
     st.innerHTML = ids.map(function (id, i) {
       var b = brand(id); var k = i - (n - 1) / 2;
-      return '<div class="cover-slot" role="button" tabindex="0" data-brand="' + id + '" aria-label="' + esc(b.name) + ', bekijk titel" style="left:calc(50% + ' + (k * 12).toFixed(1) + '%);top:calc(50% + ' + (Math.abs(k) * 4).toFixed(1) + '%);--r:' + (k * 7).toFixed(1) + 'deg;z-index:' + (10 - Math.round(Math.abs(k) * 2)) + '">' + coverHTML(b, { eager: true }) + '</div>';
+      return '<div class="cover-slot" role="button" tabindex="0" data-brand="' + id + '" aria-label="' + esc(b.name) + ', bekijk titel" style="--slot:' + k + ';top:calc(50% + ' + (Math.abs(k) * 4).toFixed(1) + '%);--r:' + (k * 7).toFixed(1) + 'deg;z-index:' + (10 - Math.round(Math.abs(k) * 2)) + '">' + coverHTML(b, { eager: true }) + '</div>';
     }).join('');
 
   }
@@ -733,15 +733,6 @@
     });
     window.matchMedia('(max-width: 1240px)').addEventListener('change', function () { setMenu(false); });
 
-    // Keep chat accessible without covering content on narrow screens.
-    var compact = window.matchMedia('(max-width: 1240px)');
-    var chat = $('#chatFab'), panel = $('#chatPanel');
-    function placeChat() {
-      if (compact.matches) t.before(chat);
-      else panel.before(chat);
-    }
-    compact.addEventListener('change', placeChat);
-    placeChat();
     for(const a of $$('a',nav)) if(location.pathname.startsWith(a.pathname)) a.classList.add('on');
 
   }
