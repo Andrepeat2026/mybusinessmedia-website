@@ -1,7 +1,0 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><title>Controle schermbreedtes</title><style>body{display:flex;gap:12px;background:#ddd;margin:6px}iframe{flex:none;border:none;background:white}</style><body><script>
-const paths=['/','/merken/','/abonneren/','/nieuwsbrieven/','/campagne-samenstellen/?kanaal=ti21','/contact/','/over-ons/','/adverteren/','/evenementen/','/mediabrochures/','/merken/engineersonline/','/adverteren/swz-maritime/','/nieuws/','/klantenservice/'];
-const params=new URLSearchParams(location.search);
-for(const width of (params.has('tablet')?[768,360]:[320,390,430])){
-const f=document.createElement('iframe');f.width=width;f.height=width===320?640:844;f.title=width+' px';f.src=paths[Number(params.get('p'))]||'/';document.body.append(f);
-}
-</script></body></html>
