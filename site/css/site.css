@@ -832,6 +832,8 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (max-width: 800px) {
   :root { --header-h: 60px; }
   .site-header .wrap, .header-right { gap: 6px; }
+}
+@media (max-width: 1240px) {
   .header-right .chat-fab {
     position: relative; inset: auto; width: 44px; height: 44px; padding: 0;
     justify-content: center; color: var(--deeper); box-shadow: none;
@@ -870,4 +872,32 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
   #main .mk-card > :is(h1,h3,.kicker) { margin-right: 0; }
   .chat-head .av { display: none; }
   .crow { padding: 12px; gap: 8px; }
+}
+
+/* Tablet: sluit aan bij het ingeklapte hoofdmenu. */
+@media (min-width: 601px) and (max-width: 1240px) {
+  .header-right { gap: 16px; }
+  .header-right .chat-fab { width: auto; gap: 8px; padding: 0 16px; }
+  .header-right .chat-fab .lbl { display: inline; }
+  #main .btn.sm, #main .check, #main .link-btn, #main .adLink {
+    min-height: 44px; display: inline-flex; align-items: center;
+  }
+  #main .nb-opt small { display: block; font-size: 14px; margin-top: 5px; line-height: 1.5; }
+  #main .nb-opt b { font-size: 16px; }
+  #main .nb-opt { padding: 14px; }
+  #main .nb-opt input { width: 20px; height: 20px; margin-top: 0; }
+  .spread .tvis { height: clamp(240px, 28vw, 290px); width: 100%; max-width: 540px; justify-self: center; }
+  .spread .tvis > * { scale: 1; }
+  .spread .tvis > :is(.tv-laptop,.tv-cover,.tv-phone) { top: 50%; translate: 0 -50%; }
+  .spread .tvis .tv-cover { width: 31%; }
+  .spread .tvis .tv-cover.solo { width: min(40%, 165px); }
+  .spread .tvis .tv-cover.tablet { width: 25%; }
+  .spread .tvis .tv-phone { width: 17%; }
+}
+@media (min-width: 601px) and (max-width: 800px) {
+  .spread .tvis { height: 290px; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .abo-show { grid-template-columns: minmax(140px, 30%) minmax(0, 1fr); align-items: center; gap: 26px; }
+  .abo-show .big-cover { width: min(100%, 164px); }
 }

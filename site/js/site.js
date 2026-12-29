@@ -734,7 +734,7 @@
     window.matchMedia('(max-width: 1240px)').addEventListener('change', function () { setMenu(false); });
 
     // Keep chat accessible without covering content on narrow screens.
-    var compact = window.matchMedia('(max-width: 800px)');
+    var compact = window.matchMedia('(max-width: 1240px)');
     var chat = $('#chatFab'), panel = $('#chatPanel');
     function placeChat() {
       if (compact.matches) t.before(chat);
